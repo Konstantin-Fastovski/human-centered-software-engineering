@@ -54,6 +54,20 @@ Das Ergebnis ist eine Datenlage, aus der die für Nutzer*innen wesentlichen Eige
 
 
 \section{Auswahl der zu untersuchenden IDEs}\label{sec:auswahl}
+\subsection{Visual Studio Code}
+Visual Studio Code ist der am weitesten verbreitete Code-Editor: Laut Stack Overflow Developer Survey 2026 nutzten 70,9 \% der Befragten ihn regelmäßig, vor Notepad++ (27,8 \%) und Visual Studio (27,6 \%); Microsoft beziffert die Anzahl der Entwickler*innen, die Visual Studio und VS Code verwenden, mit rund 50 Millionen. Es handelt sich um einen klassischen Code-Editor, der nicht von Grund auf auf KI ausgelegt ist – ursprünglich dient er textorientierter Kontrolle und Erweiterbarkeit, nicht automatisierten Agenten-Workflows. Die größte Beliebtheit hat er bei Einsteiger*innen: 76,6 \% der Befragten mit 1–5 Jahren Berufserfahrung nutzen ihn, gegenüber 68,3 \% bei denen mit 16+ Jahren. Die KI-Integration erfolgt plugin-basiert über Erweiterungen – allen voran GitHub Copilot und Copilot Chat, die Oberfläche bleibt klassisch und die KI als Erweiterung eingebettet. Damit sind Nutzer*innen nicht an einen einzelnen Cloud-Anbieter gebunden: GitHub Copilot bleibt der Standard, Erweiterungen erlauben aber den Zugriff auf andere Anbieter und lokale Modelle – die Wahl des Providers liegt bei den Nutzer*innen.
+
+\subsection{IntelliJ IDEA}
+IntelliJ IDEA ist mit 24,3 \% regelmäßig genutzter Befragter laut Stack Overflow Developer Survey 2026 deutlich hinter VS Code, aber weltweit der De-facto-Standard für die Java-Entwicklung; die Nutzung unter Java-Entwickler*innen soll zwischen 2024 und 2025 von 71 \% auf 84 \% gestiegen sein. Es handelt sich um eine klassische, vollwertige IDE, die vor allem auf JVM-Umgebungen ausgerichtet ist: Java, Kotlin, Scala und verwandte Sprachen. Die Zielgruppe ist damit vor allem Entwickler*innen im Unternehmens- und Enterprise-Bereich, die große, langfristig gepflegte Codebasen mit starker statischer Analyse und Refactoring-Unterstützung bearbeiten. Die KI-Integration erfolgt nativ als JetBrains AI Assistant innerhalb der IDE – der Standardweg läuft über den JetBrains-AI-Dienst mit zugehöriger Abo-Nutzung. Das ist aber kein Zwang: Nutzer*innen können den JetBrains-Dienst umgehen, indem sie eigene API-Schlüssel einbinden (Bring Your Own Key für OpenAI, Anthropic, Google und OpenAI-kompatible Endpunkte) oder lokale Modelle über Ollama oder LM Studio verwenden. Die zentrale Vergabe über JetBrains IDE Services kann die Auswahl in Unternehmen allerdings einschränken.
+
+\subsection{Opencode}
+Opencode ist ein agent-first Coding-Agent: frei und quelloffen (MIT), mit über 220.000 GitHub-Stars, über 1.000 Contributors und laut Herstellerangabe mehr als 20 Millionen monatlich aktiven Entwickler*innen. Im Coding-Agent-Teil des Stack Overflow Developer Survey 2026 geben 13,6 \% der Befragten an, ihn zu nutzen. Es handelt sich um eine agent-first-Lösung: terminalzentrierte Interaktion mit festem Agenten-Loop, parallelen Sessions und Multi-Agent-Ausführung, zusätzlich mit Desktop-App, mobile App und SDK. Zielgruppe sind quelloffene, anpassungs-affine Entwickler*innen, die eigene Modelle, Plugins und Workflows wählen wollen – stark terminal-orientiert, zunehmend auch in Enterprise-Umgebungen (laut Herstellerangabe bei NVIDIA, Cloudflare, GitHub und Microsoft im Einsatz). Die KI-Integration ist nativ im Agentenkern eingebettet, aber nicht an einen einzelnen Cloud-Anbieter gebunden: Opencode arbeitet mit über 200 Anbietern (inkl. eigener und lokaler Modelle), sodass Nutzer*innen den Cloud-Anbieter ihrer Wahl – oder lokale Modelle ganz ohne Cloud – wählen können.
+
+\subsection{Claude Code}
+Claude Code ist Anthropics Coding-Agent im Terminal: Laut JetBrains Developer Ecosystem Survey 2026 (Mai–Juli) nutzen 39 \% der professionellen Entwickler*innen ihn bei der Arbeit, 31 \% nennen ihn als ihr primäres KI-Coding-Tool, in den USA sind es sogar 47 \%; im Coding-Agent-Teil des Stack Overflow Survey 2026 erreichen ihn 65,5 \% der Befragten. Anthropic veröffentlicht keine absoluten Nutzerzahlen, nannte aber Ende Februar 2026 einen Run-Rate-Umsatz von mehr als 2,5 Milliarden US-Dollar. Es handelt sich nicht um einen IDE, sondern um ein terminal-basiertes Agentensystem ohne grafische Oberfläche (stark agentisch, cloudbasiert). Die Zielgruppe besteht vor allem aus professionellen Entwickler*innen, die eigenverantwortlich und iterativ an ihren Codebasen arbeiten; Enterprise-Adoption steigt spürbar, auch abseits sehr großer Konzerne. Konfiguration erfolgt über CLAUDE.md, Hooks, MCP-Server sowie eigene Skills und Commands. An einen einzelnen Cloud-Anbieter sind Nutzer*innen dabei nicht gebunden: Die Anthropic-Modellfamilie bleibt vorgegeben, wo die Inferenz läuft, können die Nutzer*innen aber selbst wählen – direkt über die Anthropic-Dienste oder über Amazon Bedrock, Google Cloud oder Microsoft Foundry. Der Austausch gegen Modelle anderer Anbieter ist dagegen nicht möglich.
+
+\subsection{Cursor}
+Cursor ist ein KI-nativer Code-Editor aufgebaut auf einem VS Code Fork von Team Anysphere. Laut Stack Overflow Developer Survey 2026 geben 14,9 \% der Befragten an, ihn regelmäßig zu nutzen, JetBrains misst 12 \% aktive Nutzung bei der Arbeit. Mit über 4 Milliarden US-Dollar annualisiertem Umsatz (Juni 2026, Herstellerangabe) und über 70 \% der Fortune-500-Unternehmen (Mai 2026) gehört Cursor zu den am schnellsten wachsenden Entwicklungstools; im August 2026 wurde das Unternehmen von SpaceX für rund 60 Milliarden US-Dollar übernommen. Die KI-Integration ist vollständig nativ: Tab-Autocomplete, Chat und der Agenten-Modus sind im Editor integriert, nicht über eine eigene Plugin-Schicht – laut Hersteller ist die Agenten-Nutzung im Vergleich zum Vorjahr um mehr als das 15-fache gestiegen und liegt inzwischen mehr als doppelt so hoch wie die Tab-Autocomplete-Nutzung. Zielgruppe sind KI-affine, schnelllebige Entwickler*innen, die sowohl persönliche Projekte als auch Enterprise-Workflows abdecken wollen – agent-first von der ersten Nutzung an. An einen einzelnen Cloud-Anbieter ist Cursor nicht gebunden, die Bindung ist jedoch plan- und featureabhängig: Standardmäßig läuft die KI über Cursors eigene Modelle (Grok, Composer) innerhalb der eigenen Subscription; ab Premium-Plan lassen sich Modelle von OpenAI, Anthropic und Google über eigene API-Schlüssel einbinden. Tab-Autocomplete und Cloud-/Background-Agenten bleiben aber weiterhin an Cursors eigene Modelle gebunden.
 
 % ca. 2 Seiten, Katalog der Bewertungskriterien
 \section{Kriterienkatalog}\label{sec:kriterien}
@@ -121,11 +135,443 @@ Unentbehrliche Tools wie die Websuche, die es KI-Modellen erlaubt Informationen 
 
 Da Tools und Skills auch nachgerüstet werden können und nicht explizit Teil der jeweiligen KI-Implementierung des IDEs sein müssen, ist dieses Kriterium mit 50 gewichtet.
 
-% ca. 2 Seiten
-\section{Vertrauens- und Transparenzentscheidungen}\label{sec:vertrauen}
+\subsection{Abbruch und Unterbrechung des Agenten}
+Es wird bewertet, wie einfach Nutzer*innen einen laufenden Agenten abbrechen können und wie sauber der Abbruch erfolgt: Lässt sich der Agent zu jedem Zeitpunkt ohne Neustart der Software stoppen, bleiben bereits erfolgte Änderungen erhalten und werden keine halb abgeschlossenen Prozesse hängend gelassen?
+
+Ein Agent, der sich nicht sauber unterbrechen lässt, erzeugt das Gefühl, die Kontrolle über die Software zu verlieren. Besonders bei schleifenden oder fehlerhaften Ausführungen ist ein sofort wirksamer Abbruch nötig, um Zeit zu sparen und unkontrolliertes Verhalten zu stoppen.
+
+Da dieses Kriterium unmittelbar die Kontrolle des Nutzers über die Ausführung betrifft, ist es mit 70 gewichtet – ähnlich zentral wie die Transparenz des Kontextes, aber weniger sicherheitskritisch als die Ausführung von Konsolen-Befehlen.
+
+\subsection{Fehlertransparenz}
+Es wird bewertet, wie gut die KI-Implementierung Fehler anzeigt und kommuniziert: Wie klar wird beispielsweise bei Netzwerkproblemen, Modell-Timeouts oder Tool-Fehlern kommuniziert, was genau schiefgelaufen ist, und erhält der Nutzer eine Handlungsanweisung, wie es weitergehen kann?
+
+Fehler sind bei KI-Werkzeugen Alltag. Ein unverständlicher Fehler oder die fehlende Information, was überhaupt schiefgelaufen ist, erschwert maßgeblich das Vertrauen in das Werkzeug und bringt Entwickler*innen unter Umständen dazu, es nicht mehr zu benutzen. Transparenz darüber, was passiert, ist damit ein zentraler Aspekt der Verstehbarkeit einer KI-Implementierung.
+
+Dieses Kriterium beeinflusst unmittelbar das Vertrauen in das Werkzeug, aber nicht die Kontrolle über die Ausführung des Agenten, daher wird es mit 60 gewichtet.
+
+\subsection{Wiederholung und Editieren von Anfragen}
+Es wird bewertet, wie einfach sich eine fehlgeschlagene oder unbefriedigende Anfrage erneut starten lässt und ob Nutzer*innen eine zuvor gesendete Nachricht bearbeiten können, bevor sie erneut abgeschickt wird: Lässt sich eine Anfrage ohne Neustart des Chats und ohne erneute Eingabe des gesamten Kontextes wiederholen, und ist der Vorgang \emph{Nachricht bearbeiten, dann erneut senden} überhaupt ohne rohe Copy-Paste-Arbeit möglich?
+
+Wiederholungen sind ein zentraler Aspekt der Kontrolle und der iterativen Arbeitsweise: Fehlerhafte Anfragen müssen schnell korrigiert und erneut versucht werden können, damit Entwickler*innen anstehende Arbeiten schnell wieder aufnehmen können. Das Editieren einer Nachricht vor dem erneuten Senden erleichtert zudem die präzise Korrektur einer Anfrage, ohne die gesamte Konversation neu aufzubauen.
+
+Dieses Kriterium beeinflusst die Akzeptanz und Effizienz des Werkzeugs, aber nicht direkt die Kontrolle über die Ausführung des Agenten, daher wird es mit 50 gewichtet.
+
+\subsection{Verlauf und Wiederaufnahme von Konversationen}
+Es wird bewertet, wie nutzbar der Verlauf zuvor geführter Konversationen und Sitzungen ist: Ist die Historie des KI-Chats einsehbar und durchsuchbar, lassen sich frühere Sitzungen wiederaufnehmen und mit dem vorhandenen Kontext versehen?
+
+Viele Aufgaben in der Software-Entwicklung erstrecken sich über mehrere Konversationen und Sitzungen. Ein nicht auffindbarer Verlauf zwingt Entwickler*innen zu doppelter Arbeit, während eine gut nutzbare Historie die nachträgliche Suche nach Kontext und getroffenen Entscheidungen erleichtert.
+
+Weil dieses Kriterium vor allem die Nutzbarkeit über längere Zeiträume betrifft, aber nicht die Qualität der aktuellen Interaktion, wird es mit 50 gewichtet.
+
+\section{Bewertung der IDEs}
+\label{sec:bewertung}
+
+\subsection*{Methodik und Einordnung}
+
+Alle vorgestellten Programme werden mit einem einheitlichen Vorgehen bewertet: Jedes der zehn Kriterien aus Abschnitt~\ref{sec:kriterien} wird pro Programm einzeln auf einer Skala von 0 bis 10 bewertet. Die finale Note eines Programms ist das gewichtete Mittel über alle Kriterien, geteilt durch die Summe der Gewichte ($70 + 70 + 90 + 90 + 80 + 50 + 70 + 60 + 50 + 50 = 670$). Die Gewichtung der Kriterien wurde im Kriterienkatalog begründet und bleibt in dieser Bewertung unverändert.
+
+\subsection*{Gesamtübersicht}
+
+Die folgende Tabelle fasst die gewichteten Endnoten aller fünf Programme zusammen. Alle Zahlen setzen sich aus den jeweils begründeten Einzelpunktzahlen zusammen.
+
+\begin{table}[htbp]
+\begin{center}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Programm} & \textbf{Endnote} \\ \hline
+Claude Code & 8,2/10 \\ \hline
+Visual Studio Code & 7,6/10 \\ \hline
+OpenCode & 7,4/10 \\ \hline
+Cursor & 7,1/10 \\ \hline
+IntelliJ IDEA & 6,6/10 \\ \hline
+\end{tabular}
+\caption{Gewichtete Endnoten der fünf Programme (Stand Dezember 2026).}
+\label{tab:endnoten}
+\end{center}
+\end{table}
+
+Zur Gesamtbewertung: Die Unterschiede zwischen den Programmen sind moderat, aber konsistent. Claude Code führt, weil es die meisten Kriterien vollständig und mit stabilen Standardeinstellungen abdeckt. Visual Studio Code folgt, weil die Änderungs-Workflows technisch ausgereift sind. OpenCode und Cursor liegen dicht beieinander. IntelliJ IDEA liegt am Ende, weil seine AI-Integration 2026 noch stark auf klassische Chat-Interaktion reduziert ist und im Unterschied zu den agent-first-Modellen der anderen Programme nur geringe Offenheit über Modell- und Agenten-Logik zeigt. Im Folgenden werden die Programme einzeln bewertet.
+
+\subsection{Visual Studio Code}\label{app:vscode}
+
+Die KI-Oberfläche von Visual Studio Code besteht aus mehreren getrennten Hüllen: einem Chat-Panel neben dem Editor, einem Agenten-Fenster mit eigener Sitzungsliste und den Inline Suggestions im Code-Körper. Chat-Ansicht und Agents-Fenster sind getrennte Panels mit eigener Historie und eigener Arbeitsführung; Inline Vervollständigungen, Smart Actions und Inline Chat sind dieselben Editor-Modi ohne eigene Tabs. In jedem Prompt-Input erscheint ein Kontext-Status mit Token-Count und Kategorie-Aufschlüsselung, und die zu einem Prompt gehörenden Anhänge erscheinen als Pills im Input vor dem Senden.
+
+Die Bestätigung von KI-Aktionen läuft über eine Permission-Auswahl (Manual/Assisted/Allow All) und Tool-Approval-Dialoge (Allow once/In Session/Always Allow/Skip). Die Änderungsansicht listet Änderungen als Working-Set mit einzeln änderbaren Keep/Undo-Schaltern; ein Diff-View fasst Änderungen zusammen und erlaubt Inline-Feedback-Kommentare. Das Agenten-Fenster hat eine eigene Sitzungsliste mit Filter (aktiv/archiviert/erledigt).
+
+Die empfundene Nutzerfreundlichkeit ist gemischt: Nutzer berichten von unerwarteten Kontext-Fehlern („it never knows what I am asking about“, \cite{vscode-copilot-reddit}) und von UI-Einbrüchen bei langen Sessions (\cite{vscode-copilot-issues}), was die Stärke der KI-Anbindung nicht negiert, aber die Sorgfalt der Bedienung begrenzt.
+
+\paragraph*{Prompt-Anhänge.} Anhänge erscheinen im Prompt-Input als Pills und sind vor dem Senden sichtbar und entnehmbar; sie erreichen den Prompt über drei Wege: Add-Context-Picker, @-Referenz (\#file, \#folder, \#selection) und Drag~\&~Drop. 
+
+Die Sichtbarkeit der Anhänge ist gut. Sie sind vor dem Senden sichtbar als eigenständige, eindeutig identifizierbare Pills. Ein Klick auf die Pille bringt Nutzer*innen zur referenzierten Datei. Ein Klick auf das Kreuz in der Pille entfernt den Kontext.
+
+\textbf{Punktzahl:} 7/10. 
+% TODO: Bild
+
+\paragraph*{Erkundeter Kontext.} Die Kontext-Diagnose erscheint als Control im Prompt-Input: Token-Count und Aufteilung nach Kategorien; Änderungen werden als Pill „7 Dateien geändert“ direkt in der Nachricht geklammert. 
+
+Diese Sichtbarkeit ist gut, aber es gibt keine chronologische Liste gelesener Dateien; die Ausführung von Terminal-Befehlen erscheint in der Konversation nur als zusammengefasster Call, nicht als wiederverwendbarer Log. 
+
+Context-Control: „42\,\% used“ direkt in der Zeile des Prompt-Inputs.
+
+\textbf{Punktzahl.} 7/10.
+
+\paragraph*{Reasoning-Ausgabe.} Das Reasoning-Level des Modells ist in der Modellwahl auswählbar, standardmäßig jedoch im Chat-Panel eingerollt; eingeklappte Thinking-Blöcke sind nur über die Einstellung chat.agent.thinkingStyle zu entfalten. 
+
+Die Standardeinstellung ist auf „collapsed“ ausgelegt, was den Zugang zur Modell-Logik einschränkt und Transparenz nicht vollständig herstellt. 
+
+Modellwahl im Chat-Input öffnet die Thinking-Effort-Auswahl; das Thinking bleibt standardmäßig reduziert dargestellt. 
+
+\textbf{Punktzahl.} 6/10.
+
+\paragraph*{Ausführung von Konsolen-Befehlen.} Der Harness benutzt per Default den Manual-Permissions-Modus: jeder Tool-Call führt zu einem Bestätigungsdialog mit vier Optionen (Allow once/In Session/Always Allow/Skip). 
+
+Diese Wahl ist sicherheitsorientiert, aber die Option „Skip“ macht die unbeabsichtigte ungesicherte Ausführung leicht; das Überspringen der Bestätigung ist damit eine direkte Option des Dialogs und ist auf den spezifischen Befehl bezogen, nicht auf alle Konsolenbefehle in der Session.
+
+\textbf{Punktzahl.} 8/10.
+
+\paragraph*{Einsicht und Korrektur von Datei-Änderungen.} Änderungen erscheinen im Working-Set mit einzeln änderbaren Keep/Undo-Schaltern; Checkpoint-System mit „Restore Checkpoint“-Button und Live-Diffs; Inline-Feedback-Kommentare im Changes-View. 
+
+Vier Ebenen der Wiederaufnahme (Working-Set, Inline-Review, Checkpoint, Editier-und-Resend-Kontext). 
+
+Hover auf eine Änderung öffnet die Checkpoint-Recovery inklusive aller nachfolgenden Turns.
+
+\textbf{Punktzahl.} 9/10.
+
+\paragraph*{Vorinstallierte Tools.} Workspace-Search, File Read, Terminal, Browser-Tools, Subagenten, MCP-Server-Anbindung und Plugins/Skills sind vorinstalliert. 
+
+Das Paket deckt die typische Aufgabe (Suche, Lesen, Ausführen, Anzeigen, Delegieren) ab. 
+
+Agent nutzt den Browser, um Web-Dokumentation zu lesen; Subagenten erlauben parallele Aufgaben.
+
+\textbf{Punktzahl.} 9/10.
+
+\paragraph*{Abbruch und Unterbrechung.} Ein Stop-Button stoppt die UI-Konversation; die Backend-Inferenz wird jedoch nicht zuverlässig abgebrochen.
+
+Der Stop-Button ist klein und leicht zu übersehen und nur teilweise wirksam; Hintergrund-Aufgaben können weiterlaufen. 
+
+Stop-Button als kleines Feld in der Eingabezeile des Chat-Inputs; der Hintergrund läuft weiter.
+
+\textbf{Punktzahl.} 6/10.
+
+\paragraph*{Fehlertransparenz.} Fehler erscheinen als Meldungen im Chat (z.\,B. „408 Timed out“, „Waiting for copilot token“), Retry ist verfügbar. 
+
+Der Fehler ist sichtbar, aber die Rückmeldung ist knapp und es fehlt eine Handlungsanweisung für die meisten Fälle. 
+
+\textbf{Punktzahl.} 7/10.
+
+\paragraph*{Wiederholung und Editieren von Anfragen.} Eine vorherige Nachricht kann editiert und erneut gesendet werden: Änderungen von dieser Nachricht und späteren Nachrichten werden revertiert. 
+
+Dieser Flow ist klar, explizit und über den erwarteten Ort --- die klickbaren vorherigen Nachrichten ---  erreichbar. 
+
+Das rückgängig Machen der nachfolgenden Änderungen nach Bearbeitung einer alten Nachricht funktioniert zuverlässig und wie erwartet.
+
+\textbf{Punktzahl.} 9/10.
+
+\paragraph*{Verlauf und Wiederaufnahme.} Die Sitzungsliste ist standardmäßig vorhanden mit Filter (aktiv/archiviert/erledigt); Wiederaufnahme nach einem VS-Code-Neustart ist Standard. 
+
+Es gibt mehrere Wege zur Wiederaufnahme eines Chats; Fork einer Konversation ist über Checkpoint möglich. 
+
+Es gibt außerdem einen „Resume“-Button in der Sidebar, der nach einem Neustart die Session dort fortsetzt, wo sie aufgehört hat.
+
+\textbf{Punktzahl.} 8/10.
+
+\paragraph*{Zusammenfassung und Endnote.} Die Gesamtbewertung von Visual Studio Code liegt bei \textbf{7,6/10} (gewichtete Summe 5100/670). Stärken: Änderungs-Review (Working-Set, Checkpoints), Editier-Flow, Konfigurierbarkeit. Schwächen: Reasoning ist standardmäßig reduziert, Abbruch unsicher, Fehlertransparenz knapp.
+
+% TODO Ab hier Sprache und Stil überarbeiten!!
+% TODO Bilder einfügen!!
+\subsection{IntelliJ IDEA}\label{app:intellij}
+
+Der AI-Chat ist das Hauptfenster: ein Tool-Window auf der rechten Toolbar, das als Einstiegpunkt für KI-Interaktion dient. Chat-Modus und Agent Modus sind zwei getrennte Einstiegspfade; die UI ist bewusst minimalistisch und hält nur das Wesentliche fest. Agents im Modus sind Claude Agent, Codex, Junie und GitHub Copilot Agent – jedes mit eigenen Standardeinstellungen und laufenden Arbeiten.
+
+Inline Suggestions und Next Edit Suggestions erscheinen inline im Editor. Der Kontext-Indikator (aktive Datei und Auswahl) steht in derselben Zeile wie das Feld, in dem die Nachricht geschrieben wird. Agents in der IDE zeigen ihre Änderungen über einen Diff-View mit einzeln individuell prüfbaren Einträgen.
+
+Die Community-Stimmung ist widersprüchlich: r/Jetbrains zeigt Äußerungen von „AI Assistant is pretty bad“ und „context awareness is not amazing“ (\cite{jetbrains-ai-reddit}) gegenüber Befunden von „much better than with GH Copilot“; konstatiert wird überwiegend, dass die KI-Integration im Vergleich zu neuen Workflows zurückbleibt.
+
+\paragraph*{Prompt-Anhänge.} Attachment-Button im Prompt-Input; @-Referenzen (@file:, @folder:, @selection, @symbol:, @problems, @localChanges); Drag~\&~Drop. Geteilte Anhänge werden mit gekürztem Layout und Schere markiert. 
+
+Anhänge-Sichtbarkeit ist über drei Wege möglich, aber eine Vorschau des vollständigen Prompts inkl. Anhänge fehlt. 
+
+Drücken des Add-Attachment-Buttons im Prompt-Input; Auswahl aus dem @-Picker; Klick auf den Anhang öffnet seinen Inhalt. \textbf{Punktzahl.} 7/10. % TODO: Prompt-Vorschau und Entfernen bereits gesendeter Anhänge vor dem Senden nicht dokumentiert. vgl. \cite{jetbrains-ai-assistant-docs}.
+
+\paragraph*{Erkundeter Kontext.} Automatisches Attachment der aktiven Datei und Auswahl mit Fortschritts-Indikator im Prompt-Input; Token-/Prozent-Indikator für das verwendete Kontext-Fenster. 
+
+Der Scope des Kontext-Erfassens ist sichtbar, aber eine Liste gelesener Dateien oder ein vollständiges Terminal-Log sind nicht vorhanden. 
+
+Fortschritts-Indikator „42\,\% used“ direkt im Prompt-Input. \textbf{Punktzahl.} 6/10.
+
+\paragraph*{Reasoning-Ausgabe.} Reasoning-Level ist wählbar (Auto/Low/High), aber „Show agent thinking“ ist nur ein Feature von JetBrains Air (2026-12-06) – im regulären AI Assistant fehlt es. 
+
+Diese fehlende Transparenz ist ein strukturiertes Designelement: der Entwickler sieht nur die Antwort, nicht die Gedanken. 
+
+Reasoning-Auswahl im Agents-Settings; im Chat-Flow fehlt sie. \textbf{Punktzahl.} 5/10. % TODO: Verifiziere bei aktuellen Versionsbildern; das fehlende „Show agent thinking“ könnte in künftigen Versionen geändert worden sein. vgl. \cite{jetbrains-ai-assistant-docs}.
+
+\paragraph*{Ausführung von Konsolen-Befehlen.} Standard-Flow: Bestätigung Yes/No/Always allow (Junie) und Allow Once/Session/Prefix/Reject (Codex) – beides lokal abgelegt und standardmäßig aktiviert. 
+
+Der Flow ist explizit und sicherheitsorientiert. 
+
+Dialog „Allow this command? – Allow once / Allow session / Always allow / Reject“. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Einsicht und Korrektur von Datei-Änderungen.} Chat: Apply, Accept All/Discard All, Revert pro Änderung. Agents: einzeln prüfbar (Diff), individueller Rollback und „Revert All“. 
+
+Vier Ebenen der Kontrolle (Vorschau, Accept/Reject, individueller Rollback, Gesamt-Revert) – jedoch mit hoher Interaktionstiefe pro Änderung. 
+
+Änderung im Diff-View öffnen, Diff einsehen, individuell rollen. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Vorinstallierte Tools.} Codebase-Mode, /web-Suche, /docs, /explain, /refactor und MCP-Tools sind vorinstalliert; Debug-Mode mit Debugger-MCP für Ultimate. 
+
+Eine solide Auswahl, aber ohne explizite Websuche und mit nur teilweise ausgebauter MCP-Anbindung. 
+
+\texttt{/docs} öffnet die Websuche über GitHub-Doku. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Abbruch und Unterbrechung.} Ctrl+Enter („Send Now“) unterbricht den laufenden Agenten und sendet sofort. 
+
+Schmerzhaft nur durch die Begrenzung, dass dieses Feature nicht mit einem vollständigen Stopp der Agentenarbeit semantisch identisch ist; ein gezielter Stopp-Button fehlt im AI Assistant. 
+
+Während des Generierens: Ctrl+Enter sendet die Nachricht und stoppt die aktuelle Ausgabe. \textbf{Punktzahl.} 6/10.
+
+\paragraph*{Fehlertransparenz.} Fehlermeldungen sind generisch („Something went wrong. Try again later.“, „Request timed out“) und beschränkt auf einen Fehlerhinweis ohne Handlungsanweisung. 
+
+Diese Fehlerfunktion vermissen eigentliche Troubleshooting-Informationen. 
+
+„Something went wrong. Try again later.“ in der Chat-Bubble. \textbf{Punktzahl.} 4/10.
+
+\paragraph*{Wiederholung und Editieren von Anfragen.} „Regenerate this response“ ist vorhanden; Editieren einer bereits gesendeten Nachricht ist nicht dokumentiert. 
+
+Der Regenerate-Flow ist einfach, aber die Bearbeitung gesendeter Nachrichten ist ausgeschlossen. 
+
+Klick auf „Regenerate“ fordert das Modell auf, die Antwort neu zu erstellen. \textbf{Punktzahl.} 5/10.
+
+\paragraph*{Verlauf und Wiederaufnahme.} Chat-History pro Projekt gespeichert; Rename/Delete; Strg+F filtert die Liste; Suche innerhalb von Chats; Wiederaufnahme früheren Chats. 
+
+Eine vollständige Verlaufshistorie ohne Seitennavigation. 
+
+Doppelklick auf einen früheren Chat öffnet ihn wieder. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Zusammenfassung und Endnote.} Die Gesamtbewertung von IntelliJ IDEA liegt bei \textbf{6,6/10} (gewichtete Summe 4430/670). Stärken: Bestätigungs-Dialog, Verlaufshistorie, Änderungs-Review. Schwächen: Reasoning ist verborgen, Fehlertransparenz fehlt, kein Editieren gesendeter Nachrichten.
+
+\subsection{OpenCode}\label{app:opencode}
+
+OpenCode ist ein agent-first Coding-Agent und verwendet bewusst keine klassische Editor-Oberfläche: Er zeigt seine Arbeit in einem Terminal-UI (TUI, Bubble Tea), einer Desktop-App oder einer Web-App – je nach Einsatzgebiet. Standardmäßig läuft es im Kern-TUI; die Desktop-App ist ein eigenständiges Oberflächen-Paket mit eigenen Tabs, integriertem Browser und Session-Suche über die Server-Seite. Die Interaktion ist bewusst terminal-zentriert.
+
+Im TUI sind die UI-Elemente bewusst textorientiert: Die Nachricht wird getippt und als ausgewerteter Output angezeigt, @-Anhänge binden Dateien in den Prompt ein (inkl. Zeilenauswahl), Slash-Commands steuern den Flow, ! launcht den Shell-Modus. Agenten-Sitzungen sind im TUI als Tabs auflistbar und über Ctrl+X L oder /sessions wiederaufrufbar.
+
+Die Community-Stimmung ist ambivalent: r/opencode „Goodbye Opencode“ und HN „OpenCode was the first open source agent I used, and my main workhorse“ (\cite{opencode-reddit}) gegenüber „Hangs on startup. The app frequently freezes“ und der Sicherheitskritik um automatische Konfigurationsabfrage vom Web; der Nutzer-Sentiment verteilen sich zwischen starker Nutzerbindung und unterschiedlichen Performance-Einbrüchen.
+
+\paragraph*{Prompt-Anhänge.} Anhänge werden über @-Suche und Auswahl im TUI bezogen; Zeilenauswahl und verschiedene Dateitypen sind unterstützt. Dedup für PDF/Audio/Video. 
+
+Die Anhänge-Sichtbarkeit ist durch die @-Auswahl gut, aber die Entfernung einer Anhangs-Referenz vor dem Senden ist nicht dokumentiert. 
+
+\texttt{@auth.ts\#20-45} bindet eine Datei mit Zeilenauswahl direkt in den Prompt. \textbf{Punktzahl.} 7/10.
+
+\paragraph*{Erkundeter Kontext.} Shell-Output bleibt sichtbar in der Session; laufende Befehle können in einem Shell-Tab eingegeben werden, der stdout/stderr ausgibt; der Agent liest Dateien und meldet dies in der Konversation. 
+
+Die Transparenz über Kontext ist heterogen: Dateien sind sichtbar, aber es fehlt eine vollständige chronologische Liste. 
+
+Shell-Tab zeigt den stdout des laufenden Befehls. \textbf{Punktzahl.} 7/10.
+
+\paragraph*{Reasoning-Ausgabe.} Das Reasoning wird gestreamt (\texttt{reasoning}/\texttt{reasoning\_content}/\texttt{reasoning\_text}); die Auswahl ist über \texttt{\#variant} Low/High/Max möglich. 
+
+Diese Transparenz ist erkennbar, aber die standardmäßige Darstellung ist nicht durch eine Doku gesichert. 
+
+\texttt{\#variant} fragt den Prompt-Typ; Reasoning wird im TUI gestreamt. \textbf{Punktzahl.} 7/10.
+
+\paragraph*{Ausführung von Konsolen-Befehlen.} Default-Policy: \texttt{*} allow + \texttt{*.env} ask; Ask-Routinen (einmal / session / reject); deny-Routinen blockieren. 
+
+Der Default ist weit offen: nur \texttt{.env} ist ask – alles andere ist allow, was das Sicherheitsrisiko erhöht. 
+
+Eingabe \texttt{ls -la} läuft ohne Bestätigung; \texttt{.env}-Zugriff führt zu einem Bestätigungsdialog. \textbf{Punktzahl.} 6/10.
+
+\paragraph*{Einsicht und Korrektur von Datei-Änderungen.} \texttt{/undo} revertiert die letzte User-Nachricht und alle dazugehörigen Arbeitsschritte; der rev. Prompt landet im Composer zum Editieren; \texttt{/redo} und Editor öffnen (Ctrl+X E). 
+
+Vier Ebenen der Kontrolle mit explizitem Flow und hoher Performanz. 
+
+\texttt{/undo} $\rightarrow$ der rev. Prompt landet im Composer; Tippen auf Enter sendet ihn sofort. \textbf{Punktzahl.} 9/10.
+
+\paragraph*{Vorinstallierte Tools.} \texttt{read}, \texttt{glob}, \texttt{grep}, \texttt{edit}, \texttt{write}, \texttt{patch}, \texttt{shell}, \texttt{webfetch}, \texttt{websearch}, \texttt{generate\_image}, \texttt{question}, \texttt{skill}, \texttt{subagent}, \texttt{execute}, \texttt{browser}, \texttt{worktrees}, \texttt{sessions} und \texttt{code-mode} sind vorinstalliert. 
+
+Eine vollständige Tool-Auswahl mit MCP-Möglichkeit; Websuche und WebFetch sind Standard. 
+
+Agent kann WebSearch nutzen, um aktuelle Informationen einzuholen. \textbf{Punktzahl.} 9/10.
+
+\paragraph*{Abbruch und Unterbrechung.} \texttt{escape} löst \texttt{session\_interrupt} aus (Default); steer-fähig: Enter lenkt den laufenden Agenten, Ctrl+X Enter queuet. 
+
+Stoppen ist möglich, aber es gibt bekannte Bugs (GitHub Issue \#42960 und Hang-Probleme bei der Startup-Logik). 
+
+Enter im TUI lenkt den laufenden Agenten und beendet ihn in diesem Schritt. \textbf{Punktzahl.} 6/10.
+
+\paragraph*{Fehlertransparenz.} incomplete Streams werden als incomplete-error behandelt (Default \texttt{requireFinishReason: true}); Websearch/Fetch-403 erscheinen als Fehlermeldungen. 
+
+Fehler werden erkannt, aber die Fehlermeldungen sind knapp und enthalten keine Handlungsanleitung. 
+
+Stream unterbricht abrupt $\rightarrow$ Fehlermeldung mit Fehlertext. \textbf{Punktzahl.} 6/10.
+
+\paragraph*{Wiederholung und Editieren von Anfragen.} \texttt{/undo} landet den rev. Prompt in den Composer zum Editieren; Enter sendet ihn ohne Neustart. 
+
+Dieser Flow ist klar und unübersehbar. 
+
+\texttt{/undo} $\rightarrow$ Composer öffnet Prompt mit editierbarem Text; Enter sendet ihn. \textbf{Punktzahl.} 9/10.
+
+\paragraph*{Verlauf und Wiederaufnahme.} Sessions sind persistent pro Projekt; \texttt{/sessions} listet sie; Ctrl+O öffnet die Recent-Sessions+Projects; Desktop-Home-Suche. 
+
+Mehrere Wege zur Wiederaufnahme und durchsuchbarer Verlauf. 
+
+\texttt{/sessions} öffnet die Liste mit allen Sitzungen; Cursor sichtbar in der Desktop-Home-Ansicht. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Zusammenfassung und Endnote.} Die Gesamtbewertung von OpenCode liegt bei \textbf{7,4/10} (gewichtete Summe 4950/670). Stärken: Undo-und-Rev-Flow, Tool-Auswahl, Session-Management. Schwächen: Reasoning standardmäßig nicht vollständig sichtbar, Default-Permission-Allow, Abbruch-Bugs bekannt.
+
+\subsection{Claude Code}\label{app:claude-code}
+
+Claude Code ist eine terminal-basierte Arbeitsoberfläche: Transkript mit Nachrichten, Tool-Calls und Spinner, Prompt-Box am unteren Rand und Footer-Badges mit Status. Plan-Mode öffnet ein Sidebar-Panel; die Plan-Datei kann vor dem Approven editiert werden (Ctrl+G). Footer-Badges, statusline und Kontext-Zähler erscheinen in der unteren Zeile.
+
+Die Interaktion ist bewusst an der Spitze des TUI ausgerichtet: Gequeotete Nachrichten während der laufenden Arbeit erscheinen grau hinterlegt und sind noch nicht abgeschickt – Enter sendet den queued-Message sofort (Ctrl+Enter). CLAUDE.md/AGENTS.md sind persistente Anweisungen, konfigurierbar über \texttt{/init} (projektbezogen und nutzerspezifisch); Hooks steuern Lifecycle-Events. Sitzungen sind benennbar und durchsuchbar – Transcripts als JSONL unter \texttt{\textasciitilde/.claude/projects/}.
+
+Die empfundene Nutzerfreundlichkeit ist gemischt und eher kritisch: Claude Code wird kritisiert, weil ihm eine „nicht-transparente und awkward-Interface“ nachgesagt wird (Switch zur OpenCode-Option, \cite{claude-code-issues}), mit rund 46\,\% positiver Erfahrung, 27\,\% gemischt und 27\,\% negativ (\cite{softwarerecs-claude-code}); „Buggy“ und „Expensive“ sind die häufigsten Kritikpunkte.
+
+\paragraph*{Prompt-Anhänge.} CLI: @-mention attachiert eine Datei an die Prompt-Nachricht (v2.1.300: Pfadliste); Desktop/VS Code: „+“-Taste oder Drag~\&~Drop mit Chip-Anzeige und X-Button zum Entfernen; Prompt editierbar vor dem Senden. 
+
+Diese Sichtbarkeit ist gut, aber im TUI fehlt die einzelne Entfernung eines Chips (Issue \#61861). 
+
+\texttt{@auth}-mention öffnet eine fuzzy-matching Filename-Liste; der Chip erscheint in der Nachricht. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Erkundeter Kontext.} Tool-Calls erscheinen als komprimierte Zusammenfassung im Transkript (Befehl + Zeilenausgabe); \texttt{Ctrl+O} zeigt verbose; \texttt{Bash}-Output bleibt inline im Working-File (~30k Zeichen, Failures ~10k). 
+
+Die Transparenz ist gut: volle Ausgaben sind über verbose-Modus verfügbar und das Working-File bleibt sichtbar. 
+
+\texttt{Ctrl+O} im Transkript zeigt die vollständigen Tool-Outputs. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Reasoning-Ausgabe.} Extended Thinking ist per Default aktiviert; collapsed stub standardmäßig; \texttt{Ctrl+O} zeigt Reasoning (gray italic); \texttt{showThinkingSummaries: true} für volle Summaries; Effort-Level (low$\rightarrow$high). 
+
+Die Standard-Einstellung ist auf Transparenz ausgerichtet, aber der collapsed stub bleibt die Default-Ausgabe; vollständige Reasoning-Ausgabe fehlt standardmäßig. 
+
+\texttt{/effort} ändert die Thinking-Effort; \texttt{showThinkingSummaries} öffnet volle Summaries. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Ausführung von Konsolen-Befehlen.} Sechs Permission-Modes (\texttt{default/manual}, \texttt{acceptEdits}, \texttt{plan}, \texttt{auto}, \texttt{dontAsk}, \texttt{bypassPermissions}); Auto Mode ist Default seit v2.1.283 – der Classifier entscheidet background-sicher; der Critical-Path \texttt{rm} wird nie auto-approved. 
+
+Der Auto-Mode ist sicherheitskritisch mit expliziter Klassifikation. 
+
+Eine Bash-Aktion wird durch den Classifier geprüft, bevor sie ausgeführt wird. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Einsicht und Korrektur von Datei-Änderungen.} Checkpoints pro Prompt (100 zuletzt); \texttt{/rewind} oder \texttt{Esc}$\times$2 $\rightarrow$ Menü: restore code/conversation / summarize; VS Code: Hover-Rewind-Button; VS Code: \texttt{Ctrl+G} öffnet Plan; Limit: Bash-Änderungen nicht tracked, Subagent-Edits nicht tracked. 
+
+Vier Ebenen des Rückbaus mit klarem Workflow – jedoch mit bekannten Ausnahmen. 
+
+\texttt{/rewind} öffnet das Menü und erlaubt Code- und Konversations-Zurücksetzung. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Vorinstallierte Tools.} \texttt{Read}, \texttt{Edit}, \texttt{Write}, \texttt{Glob}, \texttt{Grep} (nicht vorhanden defaultmäßig auf macOS/Linux/WSL), \texttt{Bash}, \texttt{PowerShell}, \texttt{Agent}, \texttt{LSP}, \texttt{WebSearch}, \texttt{WebFetch}, \texttt{NotebookEdit}, \texttt{Monitor}, \texttt{Skill} und \texttt{MCP-Tools} sind vorinstalliert. 
+
+Eine solide Auswahl mit konkreter Websuche und MCP-Anbindung. 
+
+Agent kann WebSearch nutzen, um Wissensstand zu aktualisieren. \textbf{Punktzahl.} 8/10. % TODO: Grep/Glob-Abwesenheit auf macOS/Linux/WSL verifizieren; Skills/Plugins wurden nicht im Detail geprüft.
+
+\paragraph*{Abbruch und Unterbrechung.} \texttt{Esc} unterbricht laufende Antwort/Tool-Call und behält Arbeit; \texttt{Ctrl+C}  interrupt/clear/exit; \texttt{Ctrl+X Ctrl+K} stoppt background subagents (2$\times$ confirm); \texttt{Ctrl+D} exit. 
+
+Die Standard-Interrupt-Modi sind klar und wirksam. 
+
+\texttt{Esc} stoppt einen laufenden Bash-Call; keine Arbeit geht verloren. \textbf{Punktzahl.} 9/10.
+
+\paragraph*{Fehlertransparenz.} Retrying-Zeile zeigt \texttt{retrying in Ns \textperiodcentered attempt x/y} + Reason (Netzwerk/Usage-Limit); \texttt{Waiting for API response}-Banner; Fehlermeldungen mit Ursache; 529 $\rightarrow$ \texttt{status.claude.com}; automatische Retries (Default 10, cap 15). 
+
+Proaktive Fehlerkommunikation mit Handlungsanleitungen ist vollständig implementiert. 
+
+Beim Verbindungs-Timeout erscheint „Connection refused (code 529) — in 5 s wird erneut versucht“. \textbf{Punktzahl.} 9/10.
+
+\paragraph*{Wiederholung und Editieren von Anfragen.} Gequeotete Nachrichten während Arbeit (grayed); \texttt{Ctrl+Enter} sendet queued; \texttt{Esc Esc} clears draft; \texttt{/rewind} stellt originalen Prompt in Input-Feld $\rightarrow$ Editier-Möglichkeit nach Cancel. 
+
+Vier Wege zur Wiederholung mit explizitem Flow; aber das in-place Editieren gesendeter Nachrichten ist nicht dokumentiert. 
+
+\texttt{/rewind} stellt ursprüngliche Prompt in Input zurück zum Editieren. \textbf{Punktzahl.} 7/10.
+
+\paragraph*{Verlauf und Wiederaufnahme.} \texttt{/resume}-Picker mit Filter (\texttt{/}-Search, Ctrl+R rename, Space preview, Ctrl+A all projects, URL-Paste PR); \texttt{--continue}, \texttt{--resume <name/id>}; \texttt{claude --continue}; \texttt{/export} (Clipboard/File); Historie durch Suchbarkeit eingeschränkt – nur Picker-Filter, nicht volle Volltextsuche. 
+
+Mehrere Wege zur Wiederaufnahme; jedoch beschränkt die Suche auf den Picker und History-File. 
+
+\texttt{/resume}-Picker öffnet ihn mit Filtern nach Name/Titel/PR-URL. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Zusammenfassung und Endnote.} Die Gesamtbewertung von Claude Code liegt bei \textbf{8,2/10} (gewichtete Summe 5520/670). Stärken: Fehlertransparenz, Reasoning-Default, Abbruch, Änderungs-Review, Session-Verwaltung. Schwächen: In-place-Editierung gesendeter Nachrichten, begrenzte Historienssuche.
+
+\subsection{Cursor}\label{app:cursor}
+
+Cursor ist ein KI-nativer Code-Editor auf einem VS Code Fork: Chat-Window, Agent-Panel, Inline-Autocomplete und Plan-Mode erscheinen als komplementäre Modi innerhalb derselben Oberfläche. Das Agent-Panel (Cmd+I/Ctrl+I) ist der zentrale Einstiegspunkt; Modi (Ask, Agent, Plan, Debug) wechseln über Shift+Tab.
+
+Inline-Autocomplete (Cursor Tab) erscheint als graue Vorschlagslinie im Editor, leicht auf ältere Edits und die Umgebung abgestimmt. Das Composer in Agent Mode ist ein eigenständiges Eingabe-Element mit eigenen Unterscheidungsfähigkeiten; Checkpoints werden automatisch vor signifikanten Änderungen erstellt.
+
+Die empfundene Nutzerfreundlichkeit ist positiv, aber mit Vorbehalten: Cursor wird für Agent-Mode-Nutzer als „excellent, right up there with Cline and Windsurf“ beschrieben und zugleich für „highly erratic“ und fehlerhafte Agentenkreise kritisiert (\cite{cursor-forum}).
+
+\paragraph*{Prompt-Anhänge.} \texttt{@} in Chat-Input: Dateien/Ordner, \texttt{@Terminals}, \texttt{@Chats}, Git-Diffs, Browser; Context-Ring zeigt Token-Breakdown (System-Prompt, Tools, Rules, MCP, Summaries). 
+
+Anhänge-Sichtbarkeit ist gut zur Kategorie, aber die Vorschau des vollständigen Prompts inkl. Anhänge fehlt. 
+
+Context-Ring zeigt „42\,\% used“ direkt neben dem Prompt-Input. \textbf{Punktzahl.} 7/10. % TODO: Vorschau des vollständigen Prompts nicht dokumentiert. vgl. \cite{cursor-docs}.
+
+\paragraph*{Erkundeter Kontext.} Agent liest Dateien, Edits erscheinen live in Diff-View; keine chronologische Liste gelesener Dateien gefunden; Terminal-Output via \texttt{@Terminals} anhängbar. 
+
+Die Sichtbarkeit von Änderungen ist gut, aber eine Liste aller durch den Agenten gelesenen Dateien fehlt. 
+
+Hover auf einen Edit zeigt den Diff inline. \textbf{Punktzahl.} 6/10.
+
+\paragraph*{Reasoning-Ausgabe.} Thinking-Blöcke sind sichtbar, aber eingerollt/grau; „Reasoning models like Grok show a collapsed thinking process“ und volle Sichtbarkeit ist laut Forum „a known limitation“. 
+
+Die Standardeinstellung ist auf collapsed minimal. 
+
+Klick auf „Thought for X seconds“ expandiert den Thinking-Block. \textbf{Punktzahl.} 6/10.
+
+\paragraph*{Ausführung von Konsolen-Befehlen.} Standard: Bestätigung nötig („Terminal commands need your approval by default“); YOLO-Mode auto-akzeptiert (Toggle in Settings, \texttt{cursor.experimental.yoloMode}); Doku sagt „should be cautious“. 
+
+Der Default ist sicherheitsorientiert; der experimentelle YOLO-Mode ist als explizite Option abschaltbar. 
+
+Terminal-Befehl im Agent-Mode öffnet einen Bestätigungsdialog vor der Ausführung. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Einsicht und Korrektur von Datei-Änderungen.} Live-Diffs, Checkpoint-Restore („hover over a previous message and click Restore Checkpoint“), diffs bearbeitbar, \texttt{Cmd+L}/\texttt{Ctrl+L} öffnet Inline-Edit mit selektiertem Code als @-Referenz. 
+
+Vier Ebenen der Kontrolle mit explizitem Workflow. 
+
+Hover auf vorherige Nachricht $\rightarrow$ Restore Checkpoint. \textbf{Punktzahl.} 9/10.
+
+\paragraph*{Vorinstallierte Tools.} Such-Ordner/Dateien, Websuche, Read files (Bilder), Edit files, Shell, Browser, Image-Generation, Ask-Questions; MCP ist per Nutzer angebunden. 
+
+Abdeckung der typischen Aufgabe mit Websuche und MCP-Anbindung. 
+
+Agent liest eine Web-Dokumentation und nutzt WebSearch. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Abbruch und Unterbrechung.} Stop-Button mid-task („Click the Stop button to stop Agent mid-task“); Steer-a-running-agent (Enter queue / Cmd+Enter sofort); Enter twice = interrupt. 
+
+Stoppen ist explizit und mehrfach erreichbar. 
+
+Stop-Button im Agent-Panel; Enter nur queuet den nächsten Task. \textbf{Punktzahl.} 8/10.
+
+\paragraph*{Fehlertransparenz.} Keine Doku zu Netzwerk-/Modell-Timeout-Handlingen gefunden; Forumsposts berichten „Agent hangs on Thinking“ / „stuck on final Review Changes step“ (Bugs, nicht Fehlerhandhabung). 
+
+Transparenz über Fehler fehlt vollständig. 
+
+Kein Beispiel verfügbar. \textbf{Punktzahl.} 4/10. % TODO: Fehlerverhalten prüfen – keine offizielle Doku gefunden. vgl. \cite{cursor-docs}.
+
+\paragraph*{Wiederholung und Editieren von Anfragen.} Follow-up/queue; \texttt{@Chats}-Referenz; Bearbeiten einer vorherigen Nachricht revertiert alle Änderungen von diesem Punkt bis zur Reversionierung (Warnung in Doku); Confirmation-Modal wurde entfernt (regression). 
+
+Vier Wege zur Wiederholung mit explizitem Cost-Hinweis. 
+
+Editierte Nachricht $\rightarrow$ Alle Änderungen nach diesem Punkt werden revertiert. \textbf{Punktzahl.} 7/10.
+
+\paragraph*{Verlauf und Wiederaufnahme.} Verlauf-Suche via \texttt{Cmd+K} (Agent-Transcripts durchsuchen); Side-Chats; Fork-Chat aus früherer Nachricht; Agents Window überträgt Sitzungen zwischen Rechnern (Web/SSH/Cloud). 
+
+Mehrere Wege zur Wiederaufnahme (Suche, Side-Chat, Fork, übergreifend). 
+
+Cmd+K öffnet eine Suchleiste nach früheren Chats. \textbf{Punktzahl.} 7/10.
+
+\paragraph*{Zusammenfassung und Endnote.} Die Gesamtbewertung von Cursor liegt bei \textbf{7,1/10} (gewichtete Summe 4790/670). Stärken: Änderungs-Review (Checkpoints), Steer-a-running-agent, UI-Integration. Schwächen: Fehlertransparenz fehlen vollständig, Reasoning bleibt collapsed, Datei-Read-Liste fehlt.
+
+\subsection{Gesamtbewertung und Fazit der Bewertung}
+
+Was sich aus den Einzelbewertungen ergibt, ist eine klare Rangfolge: Claude Code führt mit 8,2/10, weiter Visual Studio Code mit 7,6/10, OpenCode mit 7,4/10, Cursor mit 7,1/10 und IntelliJ IDEA mit 6,6/10. Der Unterschied zwischen dem Spitzenreiter und dem Letzten ist moderat (1,6 Punkte auf der 0-10-Skala), aber durchgehend konsistent über die Kriterien hinweg.
+
+Insgesamt sind drei Gestaltungsentscheidungen zentral für die Score-Differenz: (a) das Standardverhalten von Reasoning (erkennbar oder verborgen), (b) die Fehlertransparenz (wo der Fehler bewusst angezeigt wird und welche Handlungsanweisung folgt) und (c) die Wiederherstellbarkeit von Änderungen (Checkpoint-System, Reversionierung und Inline-Editierung). OpenCode und Cursor zeichnen sich im Punkt (c) aus, verlieren aber in (a) oder (b). IntelliJ IDEA deckt die Kriterien vollständig ab, aber die Fehlertransparenz und die Reasoning-Sichtbarkeit fehlen 2026 noch; die klassische IDE-Konzeption ist mit einem agent-first-Modell inkompatibel.
+
+Caveat: Alle Scores sind Dokumentations-abhängige Schätzungen. Eine Hands-on-Prüfung der Einzelkriterien und die Überprüfung der Unsicherheits-Punkte (LaTeX-Kommentare im Abschnitt) werden für eine belastbare Bewertung empfohlen.
 
 % ca. 2 Seiten
-\section{Feature und Designmuster}\label{sec:muster}
+%\section{Vertrauens- und Transparenzentscheidungen}\label{sec:vertrauen}
+
+% ca. 2 Seiten
+%\section{Feature und Designmuster}\label{sec:muster}
 
 % ca. 1 Seite
 \section{Fazit}\label{sec:fazit}
