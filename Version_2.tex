@@ -1,0 +1,438 @@
+% !TEX encoding = UTF-8 Unicode
+
+% Beispiel für ein LaTeX-Dokument im Format "seminarvorlage"
+\documentclass[ngerman]{seminarvorlage}
+% ngerman = Deutsch in neuer Rechtschreibung, alternativ english
+\usepackage[shorthands=off]{babel} % automatische Sprachunterstützung
+
+\usepackage[utf8]{inputenc} % Kodierung der Non-ASCII-Zeichen
+\usepackage[T1]{fontenc} % Moderne Fonts, Trennung von Wörtern mit Umlauten
+\usepackage{csquotes} % deutsche Anführungszeichen per \enquote{}
+\usepackage{url} % für \url in literatur.bib
+\usepackage{cleveref} % für bequeme Referenzen, siehe \cref unten
+
+\usepackage{embrac}% upright brackets in emphasised text, () and [], empfohlen
+
+%\usepackage{biblatex}% besser als bibtex, aber dann biber statt bibtex benutzen
+
+\begin{document}
+
+% Unbedingt angeben: Titel, Autoren
+% Freiwillig: Adresse, E-Mail
+\title{Evaluation von KI-Funktionen in modernen Entwicklungsumgebungen}
+\numberofauthors{2}
+\author{
+  \alignauthor Konstantin Fastovski \\
+    \email{konstantin@fastovski.org}
+  \alignauthor Silas Rißler\\
+  \email{}
+}
+
+\maketitle% Titelangaben produzieren, aber kein Inhaltsverzeichnis, \tableofcontents funktioniert nicht!
+\newpage
+
+\abstract{Dieser Artikel untersucht moderne Entwicklungsumgebungen, Text-Editoren und Coding-Agenten aus Sicht ihrer Nutzer*innen. Im Mittelpunkt stehen die angebotenen Werkzeuge zur Einbindung von künstlicher Intelligenz (KI) in den Workflow von Software-Entwickler*innen. Diese Werkzeuge werden anhand eines gewichteten Kriterienkatalogs auf Nutzerfreundlichkeit, Transparenz und Qualität untersucht. Daraus wird abgeleitet, welche Design-Prinzipien sich in mehreren Produkten durchsetzen und weshalb. Gleichzeitig werden typische Fehler weniger gelungener Umsetzungen sichtbar gemacht und Empfehlungen für die Gestaltung vertrauenswürdiger KI-Werkzeuge formuliert.}
+
+\keywords{AI, KI, Software Engineering, Software-Entwicklung, Usability, Human-AI Interaction}
+
+% ca. 1 Seite
+\section{Einleitung}
+KI-gestützte Werkzeuge sind inzwischen in vielen Entwicklungsumgebungen, Text-Editoren und Coding-Agenten zu finden, werden aber nicht von allen Entwickler*innen genutzt. Als Hauptgründe dafür werden fehlendes Vertrauen in die Ausgaben sowie ein intransparenter Umgang mit den Eingaben genannt \cite{Sergeyuk_2025}. Auch großangelegte Umfragen zeigen, dass die Nutzung von KI-Werkzeugen zwar weit verbreitet ist, das Vertrauen in die Korrektheit ihrer Ausgaben jedoch hinter der Nutzung zurückbleibt \cite{stackoverflow2025survey}. Ob ein Werkzeug im Alltag angenommen wird, hängt somit nicht allein von der Qualität der Modelle ab, sondern ebenso von der Gestaltung der Funktionen aus Sicht der Nutzer*innen.
+
+Dieser Artikel untersucht deshalb aktuelle Entwicklungsumgebungen, Text-Editoren und Coding-Agenten mit ihren Werkzeugen zur Einbindung von künstlicher Intelligenz (KI) in den Workflow von Software-Entwickler*innen. Betrachtet werden Nutzerfreundlichkeit, Transparenz und Qualität der Funktionen. Ziel ist es, zu identifizieren, welche Design-Prinzipien sich in Produkten durchsetzen und weshalb. Gleichzeitig werden die Fehler unbeliebter Umsetzungen sichtbar gemacht. Folgende Teilfragen werden berücksichtigt:
+\begin{itemize}
+  \item Welche Gestaltungsentscheidungen fördern bzw. untergraben das Vertrauen in die Ausgabe der KI?
+  \item Wie transparent machen die Werkzeuge, welcher Kontext in die Anfrage einfließt?
+  \item Welche Design-Prinzipien finden sich in mehreren Produkten wieder und wieso bewähren sie sich?
+  \item Wie unterscheidet sich die Qualität der Features und wie wirkt sie sich auf die Zufriedenheit der Nutzer*innen aus?
+\end{itemize}
+
+Zur Beantwortung wird zunächst eine Auswahl an Code-Editoren, Integrated Development Environments (IDEs) und weiteren Programmen getroffen, die KI in die Software-Entwicklung einbeziehen. Diese werden anhand eines einheitlichen Kriterienkatalogs auf Grundlage ihrer Dokumentation und weiterer Quellen bewertet und verglichen. Die untersuchten Features werden nach Anwendungsfällen gruppiert, etwa dem Erkunden von Lösungen gegenüber der konkreten Implementierung. So lassen sich Parallelen zur statistischen Verteilung der Aufgabentypen erkennen, für die Entwickler*innen häufiger bzw. seltener auf KI zurückgreifen \cite{barke2022groundedcopilotprogrammersinteract}.
+
+Das Ergebnis ist eine Datenlage, aus der die für Nutzer*innen wesentlichen Eigenschaften der Implementierungen, beispielsweise von KI-Chatfenstern, deutlich werden. Daraus werden Nutzbarkeitsfaktoren abgeleitet, die Effektivität und Akzeptanz von KI-Werkzeugen beeinflussen, sowie Empfehlungen für die Gestaltung vertrauenswürdiger und transparenter Werkzeuge. Der weitere Artikel ist wie folgt aufgebaut: \cref{sec:nutzung} beschreibt, wie Entwickler*innen ihre IDE nutzen. In \cref{sec:auswahl} wird eine Auswahl von Programmen getroffen, die untersucht werden. \cref{sec:kriterien} stellt den Kriterienkatalog sowie die Ergebnisse der Bewertung vor. \cref{sec:vertrauen,sec:muster} behandeln Vertrauens- und Transparenzentscheidungen sowie Feature- und Designmuster. \cref{sec:fazit} fasst die untersuchten Kriterien zusammen, beantwortet die Teilfragen und zieht ein Fazit.
+
+% ca. 1 Seite
+\section{Wie benutzen Entwickler*innen ihre IDE?}\label{sec:nutzung}
+Um KI-Funktionen von IDEs aus der Sicht der Nutzer*innen bewerten zu können, muss zunächst klar sein, wie diese mit ihrer Entwicklungsumgebung arbeiten und in welchen Situationen sie KI einsetzen. Deshalb werden in diesem Abschnitt typische Arbeitsweisen und Aufgabenbereiche zusammengefasst.
+
+\subsection{Typische Arbeitsweisen}
+Die Arbeit in einer Entwicklungsumgebung besteht nur zum Teil aus dem Schreiben von neuem Code. Ein erheblicher Teil der Zeit entfällt auf das Lesen und Verstehen bestehender Code-Basen, das Suchen und Beheben von Fehlern, das Refactoring sowie das Ausführen von Tests und Build-Werkzeugen. Hinzu kommen Aufgaben rund um die Versionskontrolle, etwa das Prüfen von Änderungen vor dem Commit.
+
+Beim Einsatz von KI-Assistenten beschreiben Barke et al.~\cite{barke2022groundedcopilotprogrammersinteract} zwei grundlegende Interaktionsmodi: Im \emph{Beschleunigungsmodus} weiß der Entwickler bzw. die Entwicklerin bereits, was zu tun ist, und lässt sich die Implementierung lediglich schneller erzeugen, etwa durch Code-Vervollständigung. Im \emph{Erkundungsmodus} ist der Lösungsweg dagegen noch unklar, und die KI dient dazu, Ansätze, APIs oder Alternativen zu finden. Diese Unterscheidung ist für die Gestaltung von Werkzeugen relevant, da beide Modi unterschiedliche Anforderungen an Geschwindigkeit, Kontrollierbarkeit und Nachvollziehbarkeit stellen. Im Beschleunigungsmodus werden Vorschläge meist nur kurz überflogen und bei Bedarf verworfen; lange oder unpassende Vorschläge unterbrechen den Arbeitsfluss. Im Erkundungsmodus werden Ausgaben dagegen gründlicher geprüft, häufig durch Ausführen des Codes oder Nachschlagen in der Dokumentation.
+
+Seit dieser Untersuchung hat sich der Schwerpunkt der KI-Nutzung von der reinen Code-Vervollständigung hin zu Chat-Oberflächen und Agenten verschoben, die selbstständig Dateien lesen, ändern und Befehle ausführen. Tang et al.~\cite{10.1145/3832783.3834377} analysieren rund 75\,000 Nachrichten aus über 11\,000 realen Chat-Sitzungen in Cursor und GitHub Copilot und beschreiben drei Verschiebungen in der Arbeitsorganisation: Erstens erfolgt Programmieren per Chat als \emph{schrittweise Spezifikation}, d.\,h. Entwickler*innen formulieren Aufgaben nicht vollständig im Voraus, sondern verfeinern die Ausgaben iterativ. Zweitens wird kognitive Arbeit an die KI umverteilt: Diagnose, Verständnis und Validierung werden delegiert, statt dass sich die Entwickler*innen selbst direkt mit Code und Ausgaben auseinandersetzen. Drittens steuern Entwickler*innen die Zusammenarbeit aktiv, indem sie Pläne in persistente Artefakte auslagern und die Autonomie der KI über gezielt eingebrachten Kontext und Verhaltensvorgaben aushandeln.
+
+Langzeitanalysen von Nutzungsdaten bestätigen, dass sich die Arbeitsweise mit zunehmender KI-Nutzung verändert. Sergeyuk et al.~\cite{sergeyuk2026evolving} verknüpfen dafür Telemetriedaten aus der IDE mit Selbstauskünften der Entwickler*innen und zeigen, dass sich das tatsächliche Verhalten und die eigene Wahrnehmung dieser Veränderung nicht immer decken. Eine ähnliche Diskrepanz zeigt eine kontrollierte Studie mit erfahrenen Open-Source-Entwickler*innen, in der die Bearbeitung realer Aufgaben mit KI-Unterstützung im Mittel 19\,\% länger dauerte, obwohl die Teilnehmenden anschließend von einer Beschleunigung ausgingen \cite{becker2025metr}. Für die Gestaltung von Werkzeugen bedeutet dies, dass subjektive Zufriedenheit und objektiver Nutzen getrennt betrachtet werden müssen.
+
+\subsection{Aufgabenbereiche}
+Nicht alle Aufgaben werden gleich gern an KI abgegeben. In einer Umfrage unter 481 Programmierer*innen untersuchen Sergeyuk et al.~\cite{Sergeyuk_2025}, bei welchen Tätigkeiten KI-Assistenten genutzt werden und wo sich Entwickler*innen mehr Unterstützung wünschen. Am ehesten delegieren würden die Befragten das Schreiben von Tests sowie von natürlichsprachlichen Artefakten wie Dokumentation oder Commit-Nachrichten. Tätigkeiten, die ein tiefes Verständnis des Projekts oder Verantwortung für Designentscheidungen erfordern, werden dagegen seltener abgegeben. Als Hinderungsgründe werden neben fehlendem Vertrauen in die Qualität auch Unternehmensrichtlinien und Bedenken zum Umgang mit Quellcode genannt.
+
+Liang et al.~\cite{liang2024usability} kommen in einer Umfrage zur Usability von KI-Programmierassistenten zu ähnlichen Ergebnissen. Hauptgründe für die Nutzung sind weniger Tastatureingaben, schnelleres Abschließen von Aufgaben und das Nachschlagen von Syntax. Gegen die Nutzung sprechen vor allem Ausgaben, die funktionale oder nicht-funktionale Anforderungen verfehlen, sowie die Schwierigkeit, die Ausgabe der Werkzeuge gezielt zu steuern. Gerade dieser zweite Punkt ist eine Frage der Gestaltung und nicht der Modellqualität.
+
+Für die weitere Untersuchung werden die Aufgaben deshalb in vier Bereiche gruppiert, die sich an den beschriebenen Interaktionsmodi orientieren:
+\begin{enumerate}
+  \item \emph{Implementieren} (Beschleunigung): Erzeugen von Code, dessen Struktur bereits feststeht, etwa Boilerplate, Tests oder kleinere Funktionen.
+  \item \emph{Erkunden} (Erkundung): Verstehen unbekannter Code-Basen, Vergleichen von Lösungsansätzen und Bibliotheken.
+  \item \emph{Diagnostizieren}: Lokalisieren und Beheben von Fehlern, häufig in Verbindung mit dem Ausführen von Tests und Konsolen-Befehlen.
+  \item \emph{Umstrukturieren}: Änderungen über mehrere Dateien hinweg, etwa Refactorings oder das Umsetzen eines Features entlang eines Plans.
+\end{enumerate}
+Ebenso aufschlussreich ist, wann Entwickler*innen bewusst auf KI verzichten. Neben fehlendem Vertrauen in die Ausgabe nennen Befragte häufig, dass das Formulieren eines Prompts und das anschließende Prüfen der Antwort bei kleinen oder sehr spezifischen Änderungen länger dauert als die Änderung selbst \cite{liang2024usability}. Auch bei sicherheitskritischem Code oder in Projekten mit strengen Vorgaben zum Umgang mit Quellcode wird KI seltener eingesetzt \cite{Sergeyuk_2025}. Für die Gestaltung folgt daraus, dass der Aufwand für Übergabe und Prüfung so gering wie möglich sein muss: Je mehr Zeit das Zusammenstellen von Kontext und das Nachvollziehen der Ausgabe kosten, desto kleiner wird der Bereich von Aufgaben, für den sich die Nutzung lohnt.
+
+Je weiter eine Aufgabe in dieser Liste unten steht, desto mehr Autonomie erhält die KI typischerweise und desto wichtiger werden Transparenz über Kontext und Aktionen sowie die Möglichkeit, Änderungen zu prüfen und zu korrigieren. Diese Beobachtung bildet die Grundlage für die Gewichtung im Kriterienkatalog in \cref{sec:kriterien}.
+
+\section{Auswahl der zu untersuchenden Programme}\label{sec:auswahl}
+Der Markt für KI-gestützte Entwicklungswerkzeuge verändert sich schnell. Neue Produkte erscheinen in kurzen Abständen, bestehende erhalten monatlich neue KI-Funktionen. Eine vollständige Marktübersicht ist daher weder möglich noch Ziel dieser Arbeit. Stattdessen wird eine Auswahl getroffen, die die wesentlichen Bauformen abdeckt, in denen KI heute in die Software-Entwicklung eingebunden wird.
+
+\subsection{Auswahlkriterien}
+Für die Auswahl wurden folgende Kriterien herangezogen:
+\begin{itemize}
+  \item \emph{Verbreitung}: Die Programme sollen von einem relevanten Teil der Entwickler*innen genutzt werden, sodass die Ergebnisse auf reale Nutzungssituationen übertragbar sind. Cursor und GitHub Copilot sind beispielsweise die beiden Werkzeuge, deren Sitzungen in der Studie von Tang et al.~\cite{10.1145/3832783.3834377} untersucht wurden.
+  \item \emph{Unterschiedliche Bauformen}: Die Auswahl soll klassische IDEs mit nachträglich integrierter KI, KI-native Editoren und eigenständige Coding-Agenten mit Chat-Oberfläche umfassen, da sich daraus unterschiedliche Gestaltungsmöglichkeiten ergeben.
+  \item \emph{Agentenfunktionen}: Alle Programme müssen neben Code-Vervollständigung oder Chat auch einen Agentenmodus anbieten, in dem die KI eigenständig Dateien liest, ändert und Befehle ausführt. Nur so lassen sich alle Kriterien des Katalogs anwenden.
+  \item \emph{Dokumentationslage}: Da die Bewertung anhand von Quellen erfolgt (siehe \cref{sec:vorgehen}), muss für jedes Programm eine öffentlich zugängliche, aktuelle Dokumentation vorliegen.
+\end{itemize}
+
+\subsection{Ausgewählte Programme}
+Auf Basis dieser Kriterien wurden sechs Programme ausgewählt, die in \cref{tab:auswahl} zusammengefasst sind.
+
+\emph{Visual Studio Code mit GitHub Copilot} steht für einen verbreiteten Editor, dessen KI-Funktionen als Erweiterung integriert sind. Copilot bietet Code-Vervollständigung, ein Chat-Fenster sowie einen Agentenmodus, der Dateien bearbeiten und Befehle im integrierten Terminal ausführen kann \cite{doc:copilot}.
+
+\emph{Cursor} ist ein auf Visual Studio Code basierender Editor, der von Grund auf um KI-Funktionen herum gestaltet wurde. Neben Vervollständigung und Chat steht hier ein Agent im Vordergrund, der den Großteil der Oberfläche einnehmen kann \cite{doc:cursor}.
+
+\emph{IntelliJ IDEA mit JetBrains AI Assistant und Junie} repräsentiert eine klassische, vollwertige IDE. Der AI Assistant stellt ein Chat-Fenster und Vervollständigungsfunktionen bereit, während Junie als eigenständiger Agent mehrschrittige Aufgaben übernimmt \cite{doc:jb-chat,doc:jb-junie}.
+
+\emph{Zed} ist ein schlanker Editor mit eingebautem Agenten-Panel, der zusätzlich externe Agenten über ein offenes Protokoll einbinden kann \cite{doc:zed}.
+
+\emph{Claude Code} ist ein Coding-Agent des Modellanbieters Anthropic, der primär im Terminal über ein Chat-Fenster gesteuert wird und optional mit IDEs verbunden werden kann, um Änderungen dort anzuzeigen \cite{doc:claudecode}.
+
+\emph{OpenCode} ist ein quelloffener Coding-Agent, dessen Chat-Fenster als Terminaloberfläche läuft \cite{doc:opencode}. Im Gegensatz zu Claude Code ist er nicht an einen Modellanbieter gebunden, sondern kann mit Modellen verschiedener Anbieter sowie mit lokal betriebenen Modellen genutzt werden. OpenCode wurde als Vertreter quelloffener Agenten aufgenommen, deren Verhalten nicht nur über die Dokumentation, sondern auch über den Quellcode nachvollziehbar ist.
+
+\begin{table}[htbp]
+\begin{center}
+\small
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Programm} & \textbf{Bauform} \\
+\hline
+VS Code + Copilot & Editor mit KI-Erweiterung \\
+Cursor & KI-nativer Editor \\
+IntelliJ + AI Assistant/Junie & IDE mit KI-Erweiterung \\
+Zed & Editor mit Agenten-Panel \\
+Claude Code & Agent mit Chat im Terminal \\
+OpenCode & quelloffener Agent mit Chat \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Untersuchte Programme und ihre Bauform.}
+\label{tab:auswahl}
+\end{table}
+
+\subsection{Vorgehen der Bewertung}\label{sec:vorgehen}
+Die Bewertung der Programme erfolgt anhand von Quellen und nicht durch eigene Nutzungstests oder eine Nutzerstudie. Dieses Vorgehen hat zwei Gründe: Erstens sind die Aussagen damit für Leser*innen überprüfbar, da jede Punktzahl auf eine zitierte Quelle zurückgeführt werden kann. Zweitens wäre eine Nutzerstudie mit sechs Programmen im Rahmen dieser Arbeit nicht mit ausreichender Teilnehmerzahl durchführbar gewesen. Verwendet werden die in \cref{tab:quellen} aufgeführten Quellenarten.
+
+\begin{table}[htbp]
+\begin{center}
+\small
+\begin{tabular}{|p{2.6cm}|p{4.3cm}|}
+\hline
+\textbf{Quellenart} & \textbf{Verwendung} \\
+\hline
+Offizielle Dokumentation & Belege für Funktionen, Voreinstellungen und Konfigurationsmöglichkeiten \\
+Release Notes, Hersteller-Blogs & Belege für neu eingeführte Funktionen und deren Begründung \\
+Foren, Issue-Tracker & Hinweise auf von Nutzer*innen berichtete Mängel \\
+Wissenschaftliche Literatur & Begründung der Kriterien, Gewichte und Interpretation \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Verwendete Quellenarten.}
+\label{tab:quellen}
+\end{table}
+
+Für die Punktvergabe gilt eine feste Regel: Eine Funktion wird nur dann berücksichtigt, wenn sie in einer Primärquelle des Herstellers beschrieben ist. Ist eine Funktion nicht dokumentiert, wird sie als nicht vorhanden bzw. eingeschränkt gewertet. Diese Regel ist streng, lässt sich aber aus Sicht der Nutzer*innen begründen: Eine Funktion, die nicht dokumentiert ist, ist für sie auch schwer auffindbar, und eine nicht dokumentierte Voreinstellung ist intransparent. Berichte aus Foren und Issue-Trackern werden nicht als Beleg für Funktionen verwendet, sondern nur als Hinweis auf Probleme, die in der Dokumentation nicht erwähnt werden. Bewertet wird jeweils die Standardkonfiguration, da die meisten Nutzer*innen Voreinstellungen nicht verändern; Möglichkeiten, die sich durch Konfiguration erreichen lassen, werden positiv, aber geringer berücksichtigt. Stichtag für alle Dokumentationen ist der Dezember 2026.
+
+Methodisch entspricht dieses Vorgehen einer analytischen Bewertung ohne Beteiligung von Nutzer*innen im Sinne der Taxonomie von Ivory und Hearst~\cite{Ivory2001}. Es ist mit vergleichsweise geringem Aufwand durchführbar und nachvollziehbar, erfasst aber nur, was Hersteller dokumentieren, und nicht, wie sich die Funktionen im Alltag tatsächlich verhalten. Auf diese Einschränkung wird in \cref{sec:fazit} eingegangen.
+
+% ca. 2 Seiten, Katalog der Bewertungskriterien
+\section{Kriterienkatalog}\label{sec:kriterien}
+Dieser Abschnitt definiert ein einheitliches Bewertungsschema, nach dem die ausgewählten Anwendungen bewertet werden. Ziel der Bewertung ist es, die Einbindung generativer KI zur Code-Generierung und -Analyse aus Sicht der Nutzer*innen zu quantifizieren. Grundlage ist das Verständnis von Gebrauchstauglichkeit nach ISO 9241-11, nach dem ein System dann gebrauchstauglich ist, wenn Nutzer*innen ihre Ziele in einem bestimmten Nutzungskontext effektiv, effizient und zufriedenstellend erreichen \cite{iso9241-11}. Ergänzend werden die Richtlinien für Mensch-KI-Interaktion von Amershi et al.~\cite{amershi2019guidelines} herangezogen, die unter anderem fordern, dass ein System verdeutlicht, was es tut und warum, dass es effizientes Korrigieren und Verwerfen ermöglicht und dass Nutzer*innen globale Kontrolle über sein Verhalten erhalten.
+
+Zur Abgrenzung folgt zusätzlich eine nicht erschöpfende Auflistung der nicht zu bewertenden Eigenschaften:
+\begin{enumerate}
+  \item Gesamtheit der Nutzerfreundlichkeit der IDE
+  \item Qualität der Ausgabe verwendeter KI-Modelle (bezogen sowohl auf das Modell selbst als auch auf den System-Prompt)
+  \item Sämtliche Aspekte, die die Nutzerfreundlichkeit nicht beeinflussen (z.\,B. Performance, Ressourcenverbrauch)
+\end{enumerate}
+Bewertet werden explizit folgende Komponenten:
+\begin{enumerate}
+  \item UI und UX des KI-Chats (Chat-Fenster bei herkömmlichen IDEs, gesamte Oberfläche bei KI-nativen Programmen)
+  \item UX in anderen Oberflächen der Software, von denen Software-Entwickler*innen insbesondere beim Verwenden von KI Gebrauch machen, etwa Diff-Ansichten oder das Terminal.
+\end{enumerate}
+
+Für das Bewertungsschema wird folgendes Vorgehen verwendet:
+\begin{itemize}
+  \item Es wird eine Menge an Kriterien definiert und in einem Katalog festgehalten.
+  \item Alle Kriterien aus dem Katalog werden mit einem Gewicht von null bis hundert versehen.
+  \item Für jedes gewählte Programm wird jedes Kriterium aus dem Katalog mit einer Punktzahl von null bis zehn bewertet.
+  \item Die finale Note eines Programms ist das gewichtete Mittel der Punktzahlen.
+\end{itemize}
+Formal ergibt sich die Note $N$ eines Programms mit den Punktzahlen $p_i$ und den Gewichten $w_i$ der Kriterien $i$ als
+\begin{equation}
+  N = \frac{\sum_{i} w_i \cdot p_i}{\sum_{i} w_i}.
+\end{equation}
+Die Note liegt damit wie die einzelnen Punktzahlen zwischen null und zehn. Für die Punktvergabe gelten folgende Anker: null Punkte bedeuten, dass die betreffende Funktion fehlt oder Nutzer*innen aktiv in die Irre führt; fünf Punkte bedeuten, dass die Funktion vorhanden, aber umständlich oder nur teilweise nutzbar ist; zehn Punkte bedeuten, dass die Funktion vollständig, leicht auffindbar und ohne Umwege nutzbar ist.
+
+Es folgen alle Kriterien, die bewertet werden, sowie eine Begründung für ihre Wahl und Gewichtung. Eine Übersicht der Gewichte zeigt \cref{tab:gewichte}.
+
+\begin{table}[htbp]
+\begin{center}
+\small
+\begin{tabular}{|l|l|r|}
+\hline
+\textbf{Nr.} & \textbf{Kriterium} & \textbf{Gewicht} \\
+\hline
+K1 & Prompt-Anhänge & 70 \\
+K2 & Erkundeter Kontext & 70 \\
+K3 & Zugriff auf Reasoning-Ausgabe & 90 \\
+K4 & Ausführung von Konsolen-Befehlen & 90 \\
+K5 & Einsicht/Korrektur von Änderungen & 80 \\
+K6 & Vorinstallierte Tools & 50 \\
+\hline
+ & Summe & 450 \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Kriterien des Katalogs und ihre Gewichte.}
+\label{tab:gewichte}
+\end{table}
+
+\subsection{Prompt-Anhänge}\label{krit:prompt-anhaenge}
+Es wird betrachtet, wie gut ersichtlich ist, welche Dateien bzw. anderen Anhänge als Teil eines Prompts mitgeschickt werden, wie einfach es ist, diese zu entfernen oder andere Anhänge hinzuzufügen, und ob transparent ist, wie der Prompt inklusive Anhängen von Seiten des Systems aussieht, bevor er abgeschickt wird.
+
+Hintergrund ist, dass Entwickler*innen genau wissen wollen, welche Informationen ein KI-Modell hat, wenn sie ihm eine Aufgabe geben. Den Begriff des \enquote{Prompt-Engineering} gibt es nicht ohne Grund, denn sowohl die Inhalte eines Prompts als auch die Reihenfolge bestimmter Informationen sind für Entwickler*innen von Interesse, die die Ausgabe der KI genau kontrollieren wollen. Die von Tang et al.~\cite{10.1145/3832783.3834377} beobachtete Steuerung der KI über gezielt eingebrachten Kontext setzt voraus, dass dieser Kontext sichtbar und bearbeitbar ist.
+
+Als Gewicht wird 70 gewählt, da Dateikontext ein zentraler Aspekt der KI-Interaktion beim Programmieren ist.
+
+\subsection{Erkundeter Kontext}
+Bewertet wird, wo und wie gut sichtbar ist, welche Dateien der Agent bei einer Erkundung des Projekts gefunden, vollständig gelesen oder teilweise gelesen hat. In diese Kategorie gehören auch Informationen, die das Modell durch die Ausführung von Konsolen-Befehlen oder durch Suchanfragen erhält.
+
+Ähnlich wie in \cref{krit:prompt-anhaenge} geht es hierbei um das genaue Wissen über den von der KI verwendeten Kontext, das sich Entwickler*innen meist wünschen. Im Unterschied zu den Prompt-Anhängen wird dieser Kontext jedoch nicht von den Nutzer*innen ausgewählt, sondern vom Agenten selbst. Damit ist er ohne entsprechende Anzeige vollständig unsichtbar.
+
+Als Gewicht wird 70 gewählt, da Klarheit über Kontext ein zentraler Aspekt der KI-Interaktion beim Programmieren ist.
+
+\subsection{Zugriff auf Reasoning-Ausgabe}
+Es wird bewertet, ob und wie einfach Nutzer*innen Zugriff auf die \enquote{Gedanken} des Agenten haben, also auf die Zwischenschritte, die ein Modell vor seiner eigentlichen Antwort erzeugt \cite{wei2022cot}, und was die Standardeinstellungen vorsehen.
+
+Zur Diagnose eines Fehlversuchs eines Agenten an einer Aufgabe oder eines \enquote{loopenden}\footnote{\enquote{Looping} ist ein Fehlerbild, das vor allem in parameterarmen oder stark quantisierten KI-Modellen bei schwierigen Problemen auftritt \cite{holtzman2020degeneration}. Das Symptom ist, dass das Modell beginnt, einen Satz oder Paragraphen immer wieder zu wiederholen, und somit keinen Fortschritt mehr bei der Lösung der Aufgabe macht.} Agenten hilft häufig ein Blick in die Reasoning-Ausgabe des Modells. Sie trägt außerdem dazu bei, die KI weniger wie eine Black Box wirken zu lassen.
+
+Das Kriterium ist mit 90 gewichtet, da Kriterien, die mit dem Zugriff auf die tatsächliche Ausgabe des KI-Modells in Verbindung stehen, die am schwersten gewichteten sein sollten.
+
+\subsection{Ausführung von Konsolen-Befehlen}
+Untersucht wird, wie KI-Implementierungen mit von Agenten ausgeführten Befehlen in der Konsole umgehen. Typisch sind hierbei Rückfragen an die Nutzer*innen, ob der Agent bestimmte Befehle ausführen darf. Wichtig bei diesem Kriterium ist, dass beide möglichen Extreme negativ bewertet werden. Das bedeutet, dass sowohl das unerlaubte Ausführen von Befehlen als auch ein zu häufiges Nachfragen nach Erlaubnis zum Ausführen unkritischer Befehle zu Abzügen in der Punktzahl führt.
+
+Dieses Kriterium ist sicherheitskritisch, da ein Agent mit Konsolen-Befehlen nahezu unbegrenzte Möglichkeiten hat, auf den Systemen der Nutzer*innen Schaden anzurichten, wenn die Laufzeitumgebung (der sogenannte \emph{Harness}) der Software ihn nicht davon abhält. Akhond et al.~\cite{akhond2026impossible} zeigen, dass LLM-native IDEs in diesem Bereich konkrete Sicherheits- und Datenschutzprobleme aufweisen, etwa beim Umgang mit Geheimnissen wie Zugangsdaten im Projektverzeichnis.
+
+Als sicherheitskritische Eigenschaft ist dieses Kriterium mit 90 gewichtet.
+
+\subsection{Einsicht und Korrektur von Datei-Änderungen}
+Es wird bewertet, wie gut die Änderungen des Agenten sowohl während einer laufenden Code-Generierung als auch nach einer abgeschlossenen Anfrage einsehbar sind. Außerdem wird untersucht, wie einfach es für Nutzer*innen ist, eine bestimmte Änderung rückgängig zu machen, von Hand anzupassen oder den Agenten auf eine spezifische Stelle im Quellcode aufmerksam zu machen.
+
+Beim Arbeiten in Teams an einem gemeinsamen, zentral versionskontrollierten Projekt müssen Entwickler*innen genau darauf achten, wo im Projekt ihre Änderungen anfallen. Außerdem soll jeglicher veränderte Code vor dem Commit überprüft werden. Dass dies keine Formalität ist, zeigt eine Studie von Perry et al.~\cite{perry2023insecure}, in der Teilnehmende mit KI-Unterstützung häufiger unsicheren Code schrieben und diesen zugleich öfter für sicher hielten.
+
+Wegen der zentralen Position der Versionskontrolle in der professionellen Software-Entwicklung ist dieses Kriterium mit 80 gewichtet.
+
+\subsection{Vorinstallierte Tools}
+Agenten-Harnesses beinhalten meist Tools und Skills, die KI-Modelle verwenden können, um die Qualität der Ausgabe zu verbessern. Es wird bewertet, ob und welche nützlichen Tools oder Skills der Harness der bewerteten Programme beinhaltet und wie gut sich weitere Tools, etwa über das Model Context Protocol (MCP) \cite{mcp2024}, einbinden lassen.
+
+Unentbehrliche Tools wie die Websuche, die es KI-Modellen erlaubt, Informationen einzusehen, die nach ihrem Knowledge-Cutoff\footnote{Der Knowledge-Cutoff eines KI-Modells ist das aktuellste Datum, von dem Informationen stammen, die in die Trainingsdaten des Modells eingeflossen sind.} veröffentlicht wurden, machen einen großen Unterschied im Vertrauen, das Entwickler*innen ihrem Agenten schenken.
+
+Da Tools und Skills auch nachgerüstet werden können und nicht explizit Teil der jeweiligen KI-Implementierung der IDE sein müssen, ist dieses Kriterium mit 50 gewichtet.
+
+\begin{table*}[htbp]
+\begin{center}
+\small
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Programm} & \textbf{K1 (70)} & \textbf{K2 (70)} & \textbf{K3 (90)} & \textbf{K4 (90)} & \textbf{K5 (80)} & \textbf{K6 (50)} & \textbf{Note} \\
+\hline
+VS Code + GitHub Copilot & 8 & 7 & 7 & 9 & 9 & 7 & 7{,}91 \\
+Cursor & 9 & 8 & 6 & 8 & 9 & 9 & 8{,}04 \\
+IntelliJ + AI Assistant/Junie & 7 & 7 & 5 & 8 & 8 & 6 & 6{,}87 \\
+Zed & 7 & 7 & 6 & 8 & 8 & 7 & 7{,}18 \\
+Claude Code & 7 & 8 & 7 & 9 & 7 & 9 & 7{,}78 \\
+OpenCode & 6 & 7 & 7 & 7 & 6 & 7 & 6{,}67 \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Quellenbasierte Bewertung der untersuchten Programme (Dokumentationsstand Dezember 2026). Gewichte in Klammern, Note als gewichtetes Mittel nach Gleichung (1). Die Belege je Kriterium sind in \cref{sec:ergebnisse} angegeben.}
+\label{tab:ergebnisse}
+\end{table*}
+
+\subsection{Ergebnisse der Bewertung}\label{sec:ergebnisse}
+\cref{tab:ergebnisse} fasst die Bewertung der sechs Programme zusammen. Im Folgenden wird für jedes Kriterium begründet, wie die Punktzahlen anhand der Quellen zustande kommen.
+
+\paragraph{K1: Prompt-Anhänge}
+Alle Programme erlauben es, Dateien gezielt an einen Prompt anzuhängen. Cursor dokumentiert dafür die größte Bandbreite: Über \enquote{@} lassen sich neben Dateien auch Dokumentationen, Terminal-Ausgaben, frühere Chats und Git-Diffs referenzieren, und eine Anzeige neben dem Eingabefeld zeigt den Füllstand des Kontextfensters samt Aufschlüsselung nach Kategorien \cite{doc:cursor-mentions,doc:cursor-context}. Dies ist die einzige dokumentierte Funktion, die der Forderung nach Einsicht in die Zusammensetzung des Prompts nahekommt, und wird daher mit 9 Punkten bewertet. VS Code mit Copilot erlaubt ebenfalls das Anhängen von Dateien und weiteren Kontextquellen im Chat \cite{doc:copilot} (8 Punkte). Der JetBrains AI Assistant bietet mehrere Wege, Kontext hinzuzufügen, und eine Einstellung, mit der die IDE selbstständig Kontext aus der Code-Basis sammelt \cite{doc:jb-chat}; welcher Kontext dabei automatisch hinzukommt, ist jedoch nicht vor dem Absenden ersichtlich (7 Punkte). Zed beschreibt das Hinzufügen von Kontext im Agenten-Panel \cite{doc:zed-panel}, Claude Code das Referenzieren von Dateien sowie eine Übersicht der Kontextbelegung \cite{doc:claudecode} (jeweils 7 Punkte). OpenCode erlaubt das Referenzieren von Dateien per \enquote{@}, dokumentiert aber keine Übersicht über den gesamten Kontext \cite{doc:opencode} (6 Punkte). Kein Programm dokumentiert eine Möglichkeit, den vollständigen Prompt inklusive System-Prompt vor dem Absenden einzusehen, weshalb keines die volle Punktzahl erhält.
+
+\paragraph{K2: Erkundeter Kontext}
+Bei Cursor wird ausdrücklich darauf hingewiesen, dass der Agent relevante Dateien auch ohne Vorgabe durch eigene Suche findet \cite{doc:cursor-mentions}; die Such- und Leseschritte erscheinen im Verlauf (8 Punkte). Claude Code bietet mit der Transkript-Ansicht eine Darstellung, in der alle Tool-Aufrufe und ihre Ausführung im Detail einsehbar sind \cite{doc:cc-interactive} (8 Punkte). Für Junie beschreibt JetBrains ein Protokoll, das jeden Schritt samt Begründung festhält \cite{doc:jb-blog-junie} (7 Punkte). Zed bietet eine Funktion, mit der der Editor dem Agenten folgt und jede Datei öffnet, die dieser bearbeitet \cite{doc:zed-panel}; für lesende Zugriffe ist dies weniger ausführlich dokumentiert (7 Punkte). VS Code und OpenCode zeigen Tool-Aufrufe im Verlauf an \cite{doc:copilot,doc:oc-tools}, dokumentieren aber keine gesonderte Detailansicht (jeweils 7 Punkte).
+
+\paragraph{K3: Zugriff auf Reasoning-Ausgabe}
+Die Dokumentationslage zu diesem Kriterium ist auffällig dünn. VS Code führt eine eigene Einstellung ein, mit der die Darstellung der Gedankenkette konfiguriert werden kann \cite{doc:vscode-1105} (7 Punkte). Claude Code dokumentiert ein Tastenkürzel zum Umschalten des erweiterten Denkens sowie die Transkript-Ansicht \cite{doc:cc-interactive}, OpenCode eine Tastenbelegung, über die die Anzeige der Reasoning-Ausgabe gesteuert wird \cite{doc:oc-keybinds} (jeweils 7 Punkte). Zed beschreibt zwar, wie Reasoning für ein Modell aktiviert wird, wobei es standardmäßig ausgeschaltet ist, nicht aber, wie die Ausgabe dargestellt wird \cite{doc:zed-settings} (6 Punkte). Bei Cursor ist die Darstellung der Reasoning-Ausgabe in der Dokumentation kaum beschrieben; im Forum wurde zudem gewünscht, sie einklappbar zu machen \cite{forum:cursor-thinking} (6 Punkte). Für Junie lässt sich ein Reasoning-Level einstellen, und JetBrains betont die Begründung einzelner Schritte \cite{doc:jb-junie,doc:jb-blog-junie}; ein Zugriff auf die eigentliche Reasoning-Ausgabe des Modells ist jedoch nicht dokumentiert (5 Punkte).
+
+\paragraph{K4: Ausführung von Konsolen-Befehlen}
+In diesem Kriterium haben sich die Programme deutlich angenähert. VS Code erlaubt Regeln für einzelne Befehle, auch als reguläre Ausdrücke, wobei bei zusammengesetzten Befehlen jeder Teilbefehl einer Regel entsprechen muss. Bearbeitungen sensibler Dateien wie \texttt{.env} können gesondert bestätigungspflichtig gemacht werden, und unter macOS und Linux steht eine Sandbox zur Verfügung \cite{doc:copilot-approvals,doc:copilot-security} (9 Punkte). Claude Code kombiniert Berechtigungsregeln mit einer Sandbox, in der Befehle ohne Rückfrage laufen können; ausdrückliche Verbote gelten dabei weiterhin \cite{doc:cc-permissions,doc:cc-sandbox}. Laut Hersteller reduziert die Sandbox die Zahl der Rückfragen um 84\,\% \cite{blog:cc-sandbox}, was dem in \cref{sec:kriterien} beschriebenen Problem zu häufiger Rückfragen direkt begegnet (9 Punkte). Ein Abzug wäre gerechtfertigt, weil Befehle standardmäßig ohne Sandbox ausgeführt werden, wenn diese nicht gestartet werden kann; das Programm zeigt dann jedoch eine Warnung an \cite{doc:cc-sandbox}. Cursor führt Befehle standardmäßig in einer eingeschränkten Umgebung mit blockiertem Netzwerkzugriff aus und prüft andere Aufrufe über einen Klassifikator \cite{doc:cursor-terminal,doc:cursor-runmodes}. Es bietet aber auch einen Modus, in dem alle Aufrufe ohne Sandbox und Prüfung laufen, und Nutzer*innen bemängeln, dass sich nicht pro Befehl festlegen lässt, ob er in der Sandbox laufen soll \cite{forum:cursor-sandbox} (8 Punkte). Junie unterscheidet drei Stufen von der Rückfrage bei jedem Befehl bis zur vollständigen Freigabe; JetBrains rät selbst von letzterer ab und empfiehlt eine Liste erlaubter Aktionen \cite{doc:junie-plugin,doc:junie-cli} (8 Punkte). Zed erlaubt Regeln über reguläre Ausdrücke zum automatischen Erlauben oder Verbieten, wobei Verbote auch bei global erlaubten Aktionen gelten, und bietet zusätzlich eine Sandbox \cite{doc:zed-permissions,doc:zed-sandbox} (8 Punkte). OpenCode bietet ein klares Modell mit den Stufen \enquote{allow}, \enquote{ask} und \enquote{deny} je Tool und Befehlsmuster. Positiv fällt auf, dass das Lesen von \texttt{.env}-Dateien standardmäßig verboten ist und sich wiederholende Tool-Aufrufe (\enquote{doom loop}) eine Rückfrage auslösen \cite{doc:oc-permissions}. Eine technische Isolation ist jedoch nicht dokumentiert (7 Punkte).
+
+\paragraph{K5: Einsicht und Korrektur von Datei-Änderungen}
+VS Code dokumentiert das Prüfen, Überarbeiten und Rückgängigmachen von Agenten-Änderungen sowie Wiederherstellungspunkte, weist aber darauf hin, dass ausgeführte Terminal-Befehle damit nicht rückgängig gemacht werden \cite{doc:copilot-review,doc:copilot-approvals} (9 Punkte). Cursor erstellt vor größeren Änderungen automatisch lokale Wiederherstellungspunkte und zeigt Änderungen als Diff im Editor an \cite{doc:cursor} (9 Punkte). Bei Junie werden geänderte Dateien nach Abschluss einer Aufgabe aufgelistet und lassen sich in der Diff-Ansicht der IDE prüfen und dateiweise zurücksetzen \cite{doc:junie-plugin} (8 Punkte). Zed fasst geänderte Dateien und Zeilen zusammen und zeigt sie in einer eigenen Prüfansicht \cite{doc:zed-panel} (8 Punkte). Claude Code legt für jeden Prompt einen Wiederherstellungspunkt an, auf den mit einem eigenen Befehl zurückgesprungen werden kann; Änderungen durch Konsolen-Befehle werden dabei nicht erfasst \cite{doc:cc-checkpointing}. Da die Terminaloberfläche Änderungen nur als Text darstellt und Korrekturen von Hand einen separaten Editor erfordern, erhält es 7 Punkte. OpenCode bietet Befehle zum Rückgängigmachen und Wiederherstellen von Änderungen \cite{doc:opencode}, aber keine blockweise Prüfung (6 Punkte).
+
+\paragraph{K6: Vorinstallierte Tools}
+Cursor und Claude Code bringen eine integrierte Websuche mit; Cursor zusätzlich indizierte Dokumentationen externer Bibliotheken \cite{doc:cursor-web,doc:cursor-mentions}, Claude Code Unteragenten und das Abrufen von Webseiten \cite{doc:claudecode} (jeweils 9 Punkte). VS Code, Zed und OpenCode bieten Werkzeuge zum Abrufen von Webinhalten und Erweiterbarkeit über MCP \cite{doc:copilot,doc:zed-tools,doc:oc-tools} (jeweils 7 Punkte). Für den JetBrains AI Assistant und Junie ist der vorinstallierte Werkzeugumfang am wenigsten ausführlich dokumentiert (6 Punkte).
+
+\paragraph{Gesamtbild}
+Cursor erreicht mit 8{,}04 die höchste Gesamtnote, dicht gefolgt von VS Code mit Copilot (7{,}91) und Claude Code (7{,}78). Zed (7{,}18), IntelliJ (6{,}87) und OpenCode (6{,}67) liegen dahinter. Die Unterschiede ergeben sich weniger aus der Gesamtnote als aus den einzelnen Kriterien, in denen die Programme unterschiedliche Schwerpunkte setzen. Bei der Einsicht und Korrektur von Änderungen (K5) schneiden grafische Programme besser ab als terminalbasierte; hier zahlt sich aus, dass Editoren und IDEs seit Langem über Diff-Ansichten verfügen. Beim Zugriff auf die Reasoning-Ausgabe (K3) ist die Dokumentationslage bei allen Programmen am schwächsten. Das ist bemerkenswert, da es sich um das am höchsten gewichtete Kriterium handelt und die technische Umsetzung vergleichsweise einfach ist. Bei der Ausführung von Konsolen-Befehlen (K4) haben sich die Programme dagegen weitgehend angeglichen: Regeln für erlaubte und verbotene Befehle sowie eine Sandbox sind inzwischen in fünf der sechs Programme dokumentiert.
+
+Dass OpenCode trotz der Offenlegung seines Quellcodes die niedrigste Note erhält, verdeutlicht eine Grenze des gewählten Vorgehens: Quelloffenheit erhöht die Nachvollziehbarkeit für Fachleute, ersetzt aber keine Funktionen, die Transparenz direkt in der Oberfläche herstellen. Umgekehrt verbietet OpenCode als einziges der untersuchten Programme laut Dokumentation bereits in der Voreinstellung das Lesen von \texttt{.env}-Dateien und adressiert damit ein von Akhond et al.~\cite{akhond2026impossible} beschriebenes Risiko gezielt.
+
+% ca. 2 Seiten
+\section{Vertrauens- und Transparenz\-entscheidungen}\label{sec:vertrauen}
+Dieser Abschnitt geht der Frage nach, welche Gestaltungsentscheidungen das Vertrauen in die Ausgabe der KI fördern oder untergraben und wie transparent die Werkzeuge machen, welcher Kontext in die Anfrage einfließt. Ziel ist dabei nicht maximales, sondern \emph{angemessenes} Vertrauen. Lee und See~\cite{lee2004trust} beschreiben Vertrauen in Automatisierung als kalibriert, wenn es den tatsächlichen Fähigkeiten des Systems entspricht. Zu geringes Vertrauen führt dazu, dass nützliche Funktionen nicht genutzt werden; zu hohes Vertrauen führt dazu, dass Fehler unbemerkt übernommen werden. Beide Fehlformen lassen sich bei KI-Werkzeugen beobachten: Einerseits ist fehlendes Vertrauen einer der Hauptgründe gegen die Nutzung \cite{Sergeyuk_2025}, andererseits halten Nutzer*innen von KI-Assistenten unsicheren Code häufiger für sicher \cite{perry2023insecure}. Gestaltung muss daher Nutzer*innen in die Lage versetzen, die Ausgabe der KI im Einzelfall richtig einzuschätzen.
+
+Moreira und Campos~\cite{10.1007/978-3-032-22937-3_5} weisen am Beispiel von Werkzeugen für formale Methoden darauf hin, dass KI-Funktionen zwar die Usability verbessern können, gleichzeitig aber das Vertrauen in Ergebnisse untergraben, wenn nicht nachvollziehbar ist, wie diese zustande kommen. Für die hier untersuchten Programme lassen sich daraus drei Ebenen der Transparenz ableiten: die Transparenz über den Kontext, die Transparenz über den Lösungsweg und die Transparenz über die Aktionen des Agenten.
+
+\subsection{Transparenz über den Kontext}
+Die Antwort eines Sprachmodells kann nur so gut sein wie der Kontext, auf dem sie beruht. Fehlt eine relevante Datei, erzeugt das Modell plausibel wirkenden, aber unpassenden Code; ist eine irrelevante oder veraltete Datei enthalten, kann sie die Antwort in eine falsche Richtung lenken. Für Nutzer*innen ist ohne Kontextanzeige nicht unterscheidbar, ob ein Fehler auf das Modell oder auf fehlende Informationen zurückgeht. Damit fehlt die Grundlage, um Vertrauen zu kalibrieren.
+
+Alle untersuchten Programme ermöglichen es, Dateien explizit an einen Prompt anzuhängen, und zeigen diese Anhänge an (siehe \cref{sec:ergebnisse}). Unterschiede zeigen sich beim implizit hinzugefügten Kontext: Programme, die selbstständig Kontext aus der Code-Basis sammeln, etwa der JetBrains AI Assistant \cite{doc:jb-chat}, machen vor dem Absenden nicht sichtbar, was dabei hinzukommt. Regeldateien und Projektanweisungen werden laut den untersuchten Dokumentationen in keinem Programm im Moment des Absendens angezeigt, obwohl sie Teil jeder Anfrage sind. Der System-Prompt des Werkzeugs bleibt durchgängig verborgen. Dies ist aus Sicht der Anbieter nachvollziehbar, da er Teil des Produkts ist, widerspricht aber der Forderung, dass ein System verdeutlicht, was es tut \cite{amershi2019guidelines}.
+
+Beim vom Agenten selbst erkundeten Kontext ist die Spannbreite größer. Programme, die jeden Lese- und Suchschritt mit Dateiname und Zeilenbereich im Verlauf darstellen, ermöglichen es, nachzuvollziehen, worauf eine Antwort beruht. Ein guter Kompromiss zwischen Übersicht und Vollständigkeit ist, diese Schritte standardmäßig kompakt anzuzeigen und den vollständigen Inhalt auf Nachfrage aufzuklappen. Cursor und Claude Code bieten zusätzlich eine Aufschlüsselung der Belegung des Kontextfensters \cite{doc:cursor-context,doc:claudecode}. Das ist für erfahrene Nutzer*innen wertvoll, da sie erkennen können, wann eine Unterhaltung so lang geworden ist, dass frühere Informationen zusammengefasst oder verdrängt werden.
+
+Transparenz über den Kontext hat auch eine Sicherheitsdimension. Akhond et al.~\cite{akhond2026impossible} zeigen, dass Geheimnisse wie Zugangsdaten in LLM-nativen IDEs nur schwer vor dem Modell verborgen werden können. Wenn sichtbar ist, welche Dateien gelesen wurden, können Nutzer*innen zumindest erkennen, ob eine solche Datei Teil des Kontexts geworden ist. Einen Schritt weiter gehen Voreinstellungen, die sensible Dateien von vornherein schützen: OpenCode verbietet das Lesen von \texttt{.env}-Dateien standardmäßig \cite{doc:oc-permissions}, und VS Code erlaubt es, Bearbeitungen solcher Dateien bestätigungspflichtig zu machen \cite{doc:copilot-approvals}. Ohne diese Anzeige bleibt ein Abfluss sensibler Daten unbemerkt. Hinzu kommt, dass eingelesene Inhalte wie Webseiten oder Abhängigkeiten Anweisungen enthalten können, die das Modell als Aufforderung missversteht. Solche indirekten Prompt-Injections \cite{greshake2023indirect} sind nur erkennbar, wenn nachvollziehbar ist, welche Inhalte das Modell gesehen hat.
+
+\subsection{Transparenz über den Lösungsweg}
+Die Reasoning-Ausgabe eines Modells ermöglicht einen Einblick, wie es zu einer Antwort oder Aktion gekommen ist. Die quellenbasierte Bewertung zeigt jedoch, dass gerade dieses Kriterium in den Dokumentationen am wenigsten beschrieben ist (siehe \cref{sec:ergebnisse}). Wo eine Darstellung dokumentiert ist, wird sie konfigurierbar oder umschaltbar angeboten \cite{doc:vscode-1105,doc:cc-interactive,doc:oc-keybinds}. Nach Ansicht der Autoren ist eine standardmäßig eingeklappte, aber jederzeit aufklappbare Darstellung am sinnvollsten. Das vollständige Ausblenden erschwert die Diagnose, wenn ein Agent sich in einer Sackgasse befindet oder eine Aufgabe falsch verstanden hat. Das vollständige Einblenden überfordert dagegen bei langen Gedankengängen und verdrängt die eigentliche Antwort.
+
+Allerdings ist bei der Interpretation dieser Ausgabe Vorsicht geboten. Turpin et al.~\cite{turpin2023unfaithful} zeigen, dass die schrittweisen Begründungen von Sprachmodellen nicht immer die tatsächlichen Gründe für eine Antwort wiedergeben. Die Reasoning-Ausgabe ist somit ein hilfreiches Diagnosewerkzeug, aber kein Beweis für die Korrektheit einer Lösung. Werkzeuge sollten diese Ausgabe daher nicht als Erklärung präsentieren, sondern als das, was sie ist: ein Zwischenprodukt des Modells. Für vertrauensbildend halten die Autoren eher solche Funktionen, die den Lösungsweg an überprüfbaren Artefakten festmachen, etwa einen explizit dargestellten Plan, der vor der Umsetzung bestätigt werden kann, oder die Ausgabe ausgeführter Tests.
+
+Ein solcher Plan ist bei mehreren Programmen als eigener Arbeitsmodus verfügbar, etwa als Planungsmodus von Junie, der vor der Umsetzung auf Bestätigung wartet \cite{doc:jb-junie}, oder als Plan-Agent von OpenCode, der nur erkundet und keine Projektdateien bearbeitet \cite{doc:oc-agents}. Er verlagert die Prüfung vom fertigen Code auf eine frühere Stufe, auf der Missverständnisse günstiger zu korrigieren sind. Dies deckt sich mit der Beobachtung, dass Entwickler*innen Pläne in persistente Artefakte auslagern, um die Zusammenarbeit mit der KI zu steuern \cite{10.1145/3832783.3834377}.
+
+\subsection{Transparenz und Kontrolle über Aktionen}
+Je mehr Autonomie ein Agent erhält, desto wichtiger wird, dass seine Aktionen sichtbar und kontrollierbar sind. Bei der Ausführung von Konsolen-Befehlen besteht dabei ein Zielkonflikt. Wird jeder Befehl einzeln bestätigt, ist die Kontrolle maximal, doch die vielen Rückfragen führen zu Ermüdung: Nach einiger Zeit werden Bestätigungen ohne Prüfung erteilt, und die Kontrolle verliert ihren Wert. Werden Befehle dagegen ohne Rückfrage ausgeführt, entfällt die Kontrolle ganz.
+
+Programme lösen diesen Konflikt unterschiedlich. Aus den Dokumentationen geht hervor, dass sich eine Kombination aus drei Mechanismen durchsetzt: Erstens Regeln, mit denen Nutzer*innen bestimmte Befehle dauerhaft erlauben oder verbieten können, idealerweise mit sinnvollen Voreinstellungen für lesende Befehle. Zweitens klar benannte Arbeitsmodi, zwischen denen bewusst gewechselt wird, etwa ein reiner Planungsmodus ohne Schreibrechte und ein Modus, in dem Dateiänderungen automatisch übernommen werden. Drittens eine technische Isolation durch eine Sandbox, die den Zugriff auf Dateisystem und Netzwerk unabhängig davon beschränkt, welchen Befehl das Modell erzeugt. Fünf der sechs untersuchten Programme dokumentieren inzwischen eine solche Sandbox \cite{doc:copilot-security,doc:cursor-terminal,doc:junie-cli,doc:zed-sandbox,doc:cc-sandbox}. Dass die Sandbox nicht nur die Sicherheit erhöht, sondern auch Rückfragen reduziert, belegt die Angabe von Anthropic, nach der die Zahl der Rückfragen dadurch um 84\,\% sinkt \cite{blog:cc-sandbox}. Auch die Hersteller selbst warnen vor dem vollständigen Verzicht auf Rückfragen: JetBrains rät von der vollständigen Freigabe ab \cite{doc:junie-plugin}, und Microsoft empfiehlt bei Sorge vor Prompt-Injections eine Sandbox statt reiner Freigaberegeln \cite{doc:copilot-security}. Reine Sperrlisten für gefährliche Befehle sind dagegen nur begrenzt wirksam, da sich ein Befehl auf viele Arten formulieren lässt. Sie vermitteln eine Sicherheit, die tatsächlich nicht besteht, und untergraben so langfristig das Vertrauen.
+
+Für Dateiänderungen gilt Entsprechendes. Hier zeigt sich ein Vorteil klassischer IDEs, die mit Diff-Ansichten und lokalen Verlaufsfunktionen bereits über ausgereifte Mittel verfügen, Änderungen zu prüfen und rückgängig zu machen. Programme, die Änderungen pro Block annehmbar machen und zusätzlich Wiederherstellungspunkte für ganze Agentenläufe anbieten, senken die Kosten eines Fehlers deutlich. Allerdings weisen sowohl VS Code als auch Claude Code darauf hin, dass ihre Wiederherstellungspunkte Änderungen durch Konsolen-Befehle nicht erfassen \cite{doc:copilot-approvals,doc:cc-checkpointing}, und Cursor betont, dass sie die Versionskontrolle nicht ersetzen \cite{doc:cursor}. Diese Einschränkungen offen zu dokumentieren, ist selbst ein Beitrag zu kalibriertem Vertrauen. Nutzer*innen können einen Agenten dann eher ausprobieren lassen, weil ein misslungener Versuch mit wenig Aufwand verworfen werden kann. Diese Reversibilität ist nach Ansicht der Autoren ein unterschätzter Faktor für Vertrauen: Ein Werkzeug muss nicht fehlerfrei sein, um vertrauenswürdig zu wirken, wenn seine Fehler leicht zu erkennen und zu beheben sind.
+
+\subsection{Umgang mit Eingaben und Datenschutz}
+Neben fehlendem Vertrauen in die Ausgabe nennen Sergeyuk et al.~\cite{Sergeyuk_2025} einen intransparenten Umgang mit den Eingaben als Grund gegen die Nutzung von KI-Werkzeugen. Gemeint ist hier nicht der Kontext innerhalb einer Anfrage, sondern die Frage, was mit Quellcode und Prompts geschieht, nachdem sie das eigene System verlassen haben: ob sie gespeichert, zum Training weiterer Modelle verwendet oder an Drittanbieter weitergegeben werden.
+
+Alle untersuchten Programme senden Anfragen an Modelle, die auf Servern der Anbieter oder ihrer Partner laufen. Informationen darüber, welche Daten übertragen und wie lange sie gespeichert werden, finden sich meist in Nutzungsbedingungen und Datenschutzerklärungen, selten jedoch in der Oberfläche selbst. Einige Programme bieten einen ausdrücklichen Datenschutzmodus an, in dem Eingaben nicht gespeichert oder nicht für das Training verwendet werden. Ob dieser Modus aktiv ist, ist in der Oberfläche jedoch nicht immer erkennbar. Für Unternehmen kommt hinzu, dass Richtlinien zur Verwendung von Quellcode eingehalten werden müssen, was zentrale Verwaltungsfunktionen erfordert.
+
+Programme, die eine Anbindung eigener oder lokal betriebener Modelle erlauben, wie etwa OpenCode \cite{doc:opencode}, bieten Nutzer*innen hier die größte Kontrolle. Allerdings ist die Qualität lokaler Modelle häufig geringer, und Fehlerbilder wie das in \cref{sec:kriterien} beschriebene Looping treten bei kleinen oder stark quantisierten Modellen häufiger auf. Nutzer*innen stehen damit vor einer Abwägung zwischen Datenschutz und Qualität, die ihnen die Werkzeuge nur selten transparent machen. Eine Empfehlung an die Gestaltung ist daher, den aktuell gültigen Umgang mit Daten, also verwendetes Modell, Anbieter und Speicherregelung, direkt im Chat-Fenster anzuzeigen, statt ihn in Einstellungen und Dokumenten zu verbergen.
+
+\subsection{Zwischenfazit}
+Zur ersten Teilfrage lässt sich festhalten, dass Vertrauen vor allem durch Sichtbarkeit, Überprüfbarkeit und Reversibilität gefördert wird. Untergraben wird es durch verborgenen Kontext, durch scheinbare Sicherheitsmechanismen und durch eine Flut von Rückfragen, die echte Prüfung verhindert. Zur zweiten Teilfrage zeigt die quellenbasierte Bewertung, dass explizit angehängter Kontext in allen Programmen gut sichtbar ist, implizit hinzugefügter Kontext wie Regeldateien und der System-Prompt dagegen nicht. Beim vom Agenten erkundeten Kontext reicht die Spannbreite von vollständig nachvollziehbaren Protokollen bis hin zu knappen Zusammenfassungen.
+
+% ca. 2 Seiten
+\section{Feature- und Designmuster}\label{sec:muster}
+Während der vorherige Abschnitt Vertrauen und Transparenz betrachtet, untersucht dieser Abschnitt, welche Gestaltungsmuster sich in mehreren Programmen wiederfinden, wieso sie sich bewähren und wie sich die Qualität der Features auf die Zufriedenheit der Nutzer*innen auswirkt. Als Bewertungsmaßstab dienen neben den Ergebnissen aus \cref{sec:ergebnisse} die Usability-Heuristiken von Nielsen~\cite{nielsen1994heuristics}, insbesondere die Sichtbarkeit des Systemzustands, die Kontrolle und Freiheit der Nutzer*innen sowie Konsistenz und Standards.
+
+\subsection{Wiederkehrende Muster}
+\paragraph{Kontext per Erwähnung}
+In allen untersuchten Programmen lassen sich Dateien, Ordner, Symbole oder andere Quellen über ein vorangestelltes \enquote{@} im Eingabefeld referenzieren. Die so erwähnten Elemente erscheinen anschließend als sichtbare Bausteine. Das Muster hat sich vermutlich durchgesetzt, weil es an bekannte Konventionen aus Chat-Programmen anknüpft und gleichzeitig zwei Aufgaben erfüllt: Es erleichtert das Hinzufügen von Kontext über eine Autovervollständigung und macht den hinzugefügten Kontext sichtbar. Damit erfüllt es sowohl die Heuristik der Sichtbarkeit als auch die der Konsistenz mit bekannten Standards.
+
+\paragraph{Gestufte Autonomie}
+Alle Programme unterscheiden mehrere Stufen der Autonomie, etwa reine Fragen ohne Änderungen, Bearbeitung mit Bestätigung und weitgehend selbstständiges Arbeiten. Die Bezeichnungen unterscheiden sich, das Prinzip ist jedoch gleich. Es entspricht den in \cref{sec:nutzung} beschriebenen Aufgabenbereichen: Beim Erkunden genügt ein Modus ohne Schreibrechte, beim Umstrukturieren wird mehr Autonomie benötigt. Das Muster bewährt sich, weil Nutzer*innen die Autonomie an die Aufgabe und an ihr Vertrauen anpassen können, statt sich für das gesamte Werkzeug auf eine Stufe festlegen zu müssen. Dies entspricht der Beobachtung, dass Entwickler*innen die Autonomie der KI aktiv aushandeln \cite{10.1145/3832783.3834377}.
+
+\paragraph{Diff-basierte Prüfung und Wiederherstellungspunkte}
+Änderungen des Agenten werden in allen grafischen Programmen als Diff im Editor dargestellt und lassen sich blockweise annehmen oder verwerfen. Hinzu kommen Wiederherstellungspunkte, mit denen sich der Zustand vor einer Anfrage wiederherstellen lässt. Das Muster überträgt das aus der Versionskontrolle bekannte Review auf die Zusammenarbeit mit der KI und bewährt sich, weil es an eine bestehende Arbeitsweise anknüpft. Für Entwickler*innen ist die Prüfung einer KI-Änderung damit nicht grundsätzlich anders als die Prüfung eines Pull Requests.
+
+\paragraph{Persistente Projektanweisungen}
+Alle Programme unterstützen Dateien im Projekt, in denen dauerhafte Anweisungen für die KI hinterlegt werden, etwa Konventionen, Befehle zum Bauen und Testen oder Architekturentscheidungen. Mit AGENTS.md hat sich zudem ein werkzeugübergreifendes Format etabliert, das von mehreren Programmen gelesen wird \cite{agentsmd}. Dieses Muster greift die Beobachtung auf, dass Entwickler*innen Wissen und Pläne in persistente Artefakte auslagern \cite{10.1145/3832783.3834377}. Es bewährt sich, weil es wiederholte Erklärungen in jedem Prompt vermeidet und das Verhalten der KI im Team vereinheitlicht. Wie in \cref{sec:vertrauen} beschrieben, fehlt jedoch meist eine Anzeige, wann und in welchem Umfang diese Anweisungen in eine Anfrage einfließen.
+
+\paragraph{Erweiterbarkeit über offene Protokolle}
+Mit dem Model Context Protocol \cite{mcp2024} hat sich ein Standard etabliert, über den Agenten zusätzliche Tools wie Datenbanken, Ticketsysteme oder Dokumentation einbinden können. Alle untersuchten Programme unterstützen MCP. Zed geht noch einen Schritt weiter und erlaubt über ein offenes Protokoll auch die Einbindung externer Agenten in die Oberfläche des Editors. Damit verschwimmt die Grenze zwischen Editor und Agent: Die Oberfläche wird zur Bühne, auf der verschiedene Agenten arbeiten. Für Nutzer*innen ist dies vorteilhaft, da sie Editor und Agent unabhängig voneinander wählen können.
+
+\paragraph{Aufgabenlisten und Fortschrittsanzeige}
+Bei längeren Aufgaben zeigen mehrere Programme eine Liste der geplanten Schritte an, die während der Bearbeitung abgehakt werden. Das Muster setzt die Heuristik der Sichtbarkeit des Systemzustands direkt um. Nutzer*innen erkennen, wie weit der Agent fortgeschritten ist, und können eingreifen, wenn ein Schritt in die falsche Richtung geht.
+
+\subsection{Unbeliebte Umsetzungen}
+Ebenso aufschlussreich wie bewährte Muster sind Umsetzungen, die in den Quellen oder in der Literatur negativ auffallen.
+
+\paragraph{Aufdringliche Vorschläge}
+Inline-Vorschläge zur Code-Vervollständigung sind im Beschleunigungsmodus hilfreich, werden aber als störend empfunden, wenn sie zu lang sind oder zu häufig erscheinen \cite{barke2022groundedcopilotprogrammersinteract}. Mozannar et al.~\cite{mozannar2024reading} zeigen, dass ein erheblicher Teil der Zeit beim Programmieren mit KI-Vorschlägen auf deren Prüfung entfällt. Jeder unpassende Vorschlag verursacht damit Kosten, auch wenn er abgelehnt wird. Programme, die Vorschläge nur bei ausreichender Zuversicht anzeigen oder deren Häufigkeit einstellbar machen, vermeiden dieses Problem.
+
+\paragraph{Getrennte Oberflächen für ähnliche Aufgaben}
+Wenn Chat, Bearbeitung und Agent in getrennten Fenstern oder sogar getrennten Produkten umgesetzt sind, müssen Nutzer*innen verstehen, welche Funktion welchen Kontext nutzt und welche Rechte hat. Dies widerspricht der Heuristik der Konsistenz. Dies zeigt sich bei IntelliJ, wo AI Assistant und Junie als getrennte Produkte mit eigener Dokumentation und unterschiedlichen Bedienkonzepten beschrieben werden \cite{doc:jb-chat,doc:jb-junie}. Auch die Bezeichnungen der Freigabestufen unterscheiden sich zwischen Junie in der IDE und auf der Kommandozeile \cite{doc:junie-plugin,doc:junie-cli}. Die Tendenz in neueren Versionen mehrerer Programme, alle Stufen in einer gemeinsamen Oberfläche mit Moduswahl zusammenzuführen, ist daher folgerichtig.
+
+\paragraph{Bestätigungsflut}
+Werkzeuge, die jede Aktion des Agenten bestätigen lassen, wirken zunächst sicher, werden aber in der Praxis entweder umgangen oder als lästig empfunden. Wie in \cref{sec:vertrauen} beschrieben, sinkt der Wert einer Bestätigung mit ihrer Häufigkeit. Unbeliebt sind daher Programme, die keine Möglichkeit bieten, unkritische Befehle dauerhaft zu erlauben.
+
+\paragraph{Verdeckte Kosten und Grenzen}
+Viele Programme rechnen die Nutzung über Kontingente oder Token ab. Wenn nicht sichtbar ist, wie viel eine Anfrage kostet oder wann ein Kontingent erschöpft ist, entsteht Unsicherheit, die Nutzer*innen dazu verleitet, das Werkzeug sparsamer zu verwenden, als es für ihre Arbeit sinnvoll wäre. Auch das Erreichen der Grenze des Kontextfensters wird nicht in allen Programmen deutlich angezeigt, obwohl es die Qualität der Antworten unmittelbar beeinflusst.
+
+\subsection{Zuordnung zu Interaktionsmodi}
+Die beschriebenen Muster lassen sich den Interaktionsmodi nach Barke et al.~\cite{barke2022groundedcopilotprogrammersinteract} und den Aufgabenbereichen aus \cref{sec:nutzung} zuordnen, wie \cref{tab:muster} zeigt. Daraus wird ersichtlich, dass sich die Gestaltung der Werkzeuge in den letzten Jahren vom Beschleunigungs- zum Erkundungsmodus und weiter zur Delegation ganzer Aufgaben verschoben hat. Während frühe Werkzeuge vor allem Vervollständigung boten, richten sich die meisten neuen Muster an Situationen, in denen die KI selbstständig arbeitet und Nutzer*innen das Ergebnis im Nachhinein prüfen.
+
+\begin{table}[htbp]
+\begin{center}
+\small
+\begin{tabular}{|p{3.0cm}|p{3.9cm}|}
+\hline
+\textbf{Muster} & \textbf{Vorwiegender Modus bzw. Bereich} \\
+\hline
+Inline-Vorschläge & Beschleunigung, Implementieren \\
+Kontext per Erwähnung & Erkundung, alle Bereiche \\
+Gestufte Autonomie & Erkunden bis Umstrukturieren \\
+Diff-Prüfung, Wieder\-herstellungspunkte & Implementieren, Umstrukturieren \\
+Projektanweisungen & alle Bereiche \\
+Erweiterbarkeit (MCP) & Erkunden, Diagnostizieren \\
+Aufgabenlisten & Umstrukturieren \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Zuordnung der Muster zu Interaktionsmodi und Aufgabenbereichen.}
+\label{tab:muster}
+\end{table}
+
+Diese Verschiebung hat Folgen für die Anforderungen an die Gestaltung. Im Beschleunigungsmodus entscheidet vor allem die Geschwindigkeit, mit der ein Vorschlag erscheint und geprüft werden kann. Bei der Delegation ganzer Aufgaben tritt die Geschwindigkeit dagegen in den Hintergrund, da Nutzer*innen ohnehin nicht jeden Schritt in Echtzeit verfolgen. Wichtiger werden Nachvollziehbarkeit und Kontrolle, also genau die Kriterien, die im Katalog hoch gewichtet sind. Werkzeuge, die beide Modi abdecken wollen, müssen daher zwei unterschiedliche Bedienkonzepte in einer Oberfläche vereinen, ohne dass das eine das andere stört. Dies gelingt am besten, wenn sich die Modi klar unterscheiden lassen und Nutzer*innen jederzeit erkennen, in welchem Modus sie sich befinden.
+
+\subsection{Qualität und Zufriedenheit}
+Die vierte Teilfrage betrifft den Zusammenhang zwischen der Qualität der Features und der Zufriedenheit der Nutzer*innen. Hier ist zwischen der Qualität der Modellausgabe, die in dieser Arbeit bewusst ausgeklammert wird, und der Qualität der Gestaltung zu unterscheiden.
+
+Für die Code-Vervollständigung zeigen Ziegler et al.~\cite{ziegler2022productivity}, dass die Rate angenommener Vorschläge der beste Prädiktor für die wahrgenommene Produktivität ist. Zufriedenheit hängt hier also stark davon ab, wie oft ein Vorschlag direkt passt. Vaithilingam et al.~\cite{vaithilingam2022expectation} stellen dagegen fest, dass Teilnehmende einen KI-Assistenten auch dann bevorzugten, wenn er ihre Aufgaben nicht schneller oder erfolgreicher lösen ließ, weil er einen guten Ausgangspunkt lieferte. Gleichzeitig bereitete es ihnen Schwierigkeiten, erzeugten Code zu verstehen, zu bearbeiten und Fehler darin zu finden. Zufriedenheit und Effektivität fallen somit auseinander, was sich mit den in \cref{sec:nutzung} beschriebenen Ergebnissen von Becker et al.~\cite{becker2025metr} deckt.
+
+Für Agenten verschiebt sich die Bedeutung der Gestaltung. Wenn ein Agent mehrere Dateien ändert, entscheidet nicht mehr die Annahme eines einzelnen Vorschlags, sondern die Frage, ob das Ergebnis mit vertretbarem Aufwand geprüft und gegebenenfalls korrigiert werden kann. Die Kriterien K2, K4 und K5 werden damit zu Voraussetzungen für Zufriedenheit: Ist die Prüfung mühsam, wird sie entweder ausgelassen, was zu unbemerkten Fehlern führt, oder als Mehraufwand empfunden, der den Nutzen des Agenten aufzehrt. Die von Liang et al.~\cite{liang2024usability} genannte Schwierigkeit, die Ausgabe gezielt zu steuern, ist in diesem Sinne ein Gestaltungsproblem, das durch sichtbaren Kontext, gestufte Autonomie und blockweise Korrektur gemildert werden kann.
+
+Die Bewertung in \cref{tab:ergebnisse} zeigt zudem, dass kein Programm in allen Kriterien führend ist. Grafische Programme sind bei der Prüfung von Änderungen überlegen, während Programme mit Sandbox und fein abgestuften Regeln wie VS Code und Claude Code bei der Kontrolle über Befehle vorn liegen und Cursor sowie Claude Code die umfangreichste Ausstattung mit Tools mitbringen. Für die Zufriedenheit ist daher entscheidend, ob die Stärken eines Programms zum vorwiegenden Aufgabenbereich der Nutzer*innen passen. Wer hauptsächlich im Beschleunigungsmodus arbeitet, profitiert von schneller Vervollständigung und guter Diff-Ansicht; wer größere Aufgaben delegiert, profitiert von feiner Rechtesteuerung, Plänen und nachvollziehbarer Erkundung.
+
+% ca. 1 Seite
+\section{Fazit}\label{sec:fazit}
+Dieser Artikel hat sechs Programme, die KI in die Software-Entwicklung einbinden, anhand eines gewichteten Kriterienkatalogs und auf Grundlage ihrer Dokumentation sowie wissenschaftlicher Literatur aus Sicht der Nutzer*innen bewertet. Cursor, VS Code mit Copilot und Claude Code liegen mit Noten zwischen 7{,}78 und 8{,}04 vorn, Zed, IntelliJ und OpenCode folgen mit Abstand. Die Programme unterscheiden sich jedoch vor allem darin, in welchen Kriterien sie ihre Stärken haben. Die eingangs gestellten Teilfragen lassen sich wie folgt beantworten.
+
+\emph{Vertrauen} wird durch Gestaltungsentscheidungen gefördert, die die Arbeit der KI sichtbar, überprüfbar und umkehrbar machen: protokollierte Lese- und Suchschritte, Pläne vor der Umsetzung, blockweise annehmbare Diffs und Wiederherstellungspunkte. Untergraben wird es durch verborgenen Kontext, durch scheinbare Sicherheit wie reine Sperrlisten und durch eine Flut von Rückfragen, die echte Prüfung verhindert.
+
+\emph{Kontexttransparenz} ist für explizit angehängte Dateien in allen Programmen gegeben. Implizit hinzugefügter Kontext wie Regeldateien und der System-Prompt bleibt dagegen weitgehend verborgen, und kein Programm erlaubt es, den vollständigen Prompt vor dem Absenden einzusehen. Beim vom Agenten erkundeten Kontext unterscheiden sich die Programme deutlich.
+
+\emph{Wiederkehrende Design-Prinzipien} sind die Kontextauswahl per Erwähnung, gestufte Autonomie, Diff-basierte Prüfung, persistente Projektanweisungen, Erweiterbarkeit über offene Protokolle sowie Aufgabenlisten. Sie bewähren sich, weil sie an bestehende Arbeitsweisen wie Chat und Code-Review anknüpfen und den Nutzer*innen Kontrolle über das Maß der Delegation geben.
+
+\emph{Qualität und Zufriedenheit} hängen bei der Code-Vervollständigung vor allem an der Passgenauigkeit der Vorschläge. Bei Agenten wird dagegen die Prüfbarkeit der Ergebnisse zur Voraussetzung für Zufriedenheit, da ein Agent nur dann Zeit spart, wenn seine Ergebnisse mit vertretbarem Aufwand kontrolliert werden können.
+
+Aus diesen Ergebnissen leiten sich folgende Empfehlungen für die Gestaltung von KI-Werkzeugen ab:
+\begin{enumerate}
+  \item Jeder Kontext, der in eine Anfrage einfließt, sollte sichtbar sein, einschließlich Regeldateien und automatisch hinzugefügter Dateien.
+  \item Lese-, Such- und Ausführungsschritte des Agenten sollten kompakt protokolliert und bei Bedarf aufklappbar sein.
+  \item Die Reasoning-Ausgabe sollte zugänglich, aber standardmäßig eingeklappt sein und nicht als Erklärung missverstanden werden.
+  \item Rechte für Konsolen-Befehle sollten über Regeln, Modi und technische Isolation gesteuert werden statt über einzelne Bestätigungen oder reine Sperrlisten.
+  \item Änderungen sollten blockweise prüfbar und ganze Agentenläufe umkehrbar sein.
+  \item Der Umgang mit Eingaben, also Modell, Anbieter und Speicherregelung, sollte in der Oberfläche selbst erkennbar sein.
+\end{enumerate}
+
+Insgesamt zeigt sich, dass die Akzeptanz von KI-Werkzeugen weniger von einzelnen spektakulären Funktionen abhängt als von der Summe vieler kleiner Gestaltungsentscheidungen, die Nutzer*innen das Gefühl geben, die Kontrolle über ihre Arbeit zu behalten. Die Modelle selbst werden sich weiter verbessern; ob Entwickler*innen ihnen größere Aufgaben anvertrauen, entscheidet sich jedoch an der Oberfläche, über die sie mit ihnen zusammenarbeiten.
+
+\subsection{Einschränkungen und Ausblick}
+Die Bewertung beruht auf Quellen, vor allem auf der Dokumentation der Hersteller. Sie erfasst damit, was Hersteller beschreiben, nicht aber, wie sich die Funktionen im Alltag tatsächlich verhalten. Dokumentationen können unvollständig, veraltet oder werblich gefärbt sein, und die Regel, nicht dokumentierte Funktionen als nicht vorhanden zu werten, benachteiligt Programme mit knapper Dokumentation, etwa quelloffene Projekte wie OpenCode. Auch die Übertragung der Quellen in Punktzahlen bleibt trotz fester Anker in Teilen eine Ermessensentscheidung der Autoren. Eine Nutzerstudie, etwa mit standardisierten Fragebögen und gemessenen Bearbeitungszeiten, könnte die Ergebnisse absichern und ergänzen. Zudem stellt die Bewertung eine Momentaufnahme dar: Die untersuchten Programme werden in kurzen Abständen aktualisiert, sodass einzelne Punktzahlen bereits nach wenigen Monaten überholt sein können. Die Gewichte des Kriterienkatalogs sind begründet, aber nicht empirisch ermittelt; eine Befragung von Entwickler*innen zur Bedeutung der einzelnen Kriterien wäre ein sinnvoller nächster Schritt. Schließlich wurden mit sechs Programmen nur die wichtigsten Bauformen abgedeckt. Die beschriebenen Design-Prinzipien sind jedoch nicht an einzelne Produkte gebunden und eignen sich daher auch als Maßstab für zukünftige Werkzeuge.
+
+\bibliographystyle{abbrv}
+\bibliography{Version2_literatur} % Daten aus der Datei literatur.bib verwenden.
+
+\end{document}
