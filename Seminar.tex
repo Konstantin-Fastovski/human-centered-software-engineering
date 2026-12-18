@@ -225,7 +225,7 @@ Modellwahl im Chat-Input öffnet die Thinking-Effort-Auswahl; das Thinking bleib
 
 \paragraph*{Ausführung von Konsolen-Befehlen.} Der Harness benutzt per Default den Manual-Permissions-Modus: jeder Tool-Call führt zu einem Bestätigungsdialog mit vier Optionen (Allow once/In Session/Always Allow/Skip). 
 
-Diese Wahl ist sicherheitsorientiert, aber die Option „Skip“ macht die unbeabsichtigte ungesicherte Ausführung leicht; das Überspringen der Bestätigung ist damit eine direkte Option des Dialogs und ist auf den spezifischen Befehl bezogen, nicht auf alle Konsolenbefehle in der Session.
+Diese Wahl ist sicherheitskritisch, denn die Option "Always Allow" macht die unbeabsichtigte ungesicherte Ausführung leicht. Weiterhin ist das Überspringen der Bestätigung ist nicht zuverlässig auf den spezifischen Befehl bezogen, sodass Agenten potentiell gefährliche Konsolen-Befehle ausführen können, nachdem Nutzer*innen einen unkritischen Befehl mit "Always Allow" quittieren.
 
 \textbf{Punktzahl.} 8/10.
 
@@ -248,8 +248,6 @@ Agent nutzt den Browser, um Web-Dokumentation zu lesen; Subagenten erlauben para
 \paragraph*{Abbruch und Unterbrechung.} Ein Stop-Button stoppt die UI-Konversation; die Backend-Inferenz wird jedoch nicht zuverlässig abgebrochen.
 
 Der Stop-Button ist klein und leicht zu übersehen und nur teilweise wirksam; Hintergrund-Aufgaben können weiterlaufen. 
-
-Stop-Button als kleines Feld in der Eingabezeile des Chat-Inputs; der Hintergrund läuft weiter.
 
 \textbf{Punktzahl.} 6/10.
 
@@ -277,7 +275,6 @@ Es gibt außerdem einen „Resume“-Button in der Sidebar, der nach einem Neust
 
 \paragraph*{Zusammenfassung und Endnote.} Die Gesamtbewertung von Visual Studio Code liegt bei \textbf{7,6/10} (gewichtete Summe 5100/670). Stärken: Änderungs-Review (Working-Set, Checkpoints), Editier-Flow, Konfigurierbarkeit. Schwächen: Reasoning ist standardmäßig reduziert, Abbruch unsicher, Fehlertransparenz knapp.
 
-% TODO Ab hier Sprache und Stil überarbeiten!!
 % TODO Bilder einfügen!!
 \subsection{IntelliJ IDEA}\label{app:intellij}
 
@@ -285,70 +282,79 @@ Der AI-Chat ist das Hauptfenster: ein Tool-Window auf der rechten Toolbar, das a
 
 Inline Suggestions und Next Edit Suggestions erscheinen inline im Editor. Der Kontext-Indikator (aktive Datei und Auswahl) steht in derselben Zeile wie das Feld, in dem die Nachricht geschrieben wird. Agents in der IDE zeigen ihre Änderungen über einen Diff-View mit einzeln individuell prüfbaren Einträgen.
 
-Die Community-Stimmung ist widersprüchlich: r/Jetbrains zeigt Äußerungen von „AI Assistant is pretty bad“ und „context awareness is not amazing“ (\cite{jetbrains-ai-reddit}) gegenüber Befunden von „much better than with GH Copilot“; konstatiert wird überwiegend, dass die KI-Integration im Vergleich zu neuen Workflows zurückbleibt.
+Die Community-Stimmung scheint zu sein, dass die KI-Integration im Vergleich zu neuen Workflows zurückbleibt. \cite{jetbrains-ai-reddit}
 
 \paragraph*{Prompt-Anhänge.} Attachment-Button im Prompt-Input; @-Referenzen (@file:, @folder:, @selection, @symbol:, @problems, @localChanges); Drag~\&~Drop. Geteilte Anhänge werden mit gekürztem Layout und Schere markiert. 
 
 Anhänge-Sichtbarkeit ist über drei Wege möglich, aber eine Vorschau des vollständigen Prompts inkl. Anhänge fehlt. 
 
-Drücken des Add-Attachment-Buttons im Prompt-Input; Auswahl aus dem @-Picker; Klick auf den Anhang öffnet seinen Inhalt. \textbf{Punktzahl.} 7/10. % TODO: Prompt-Vorschau und Entfernen bereits gesendeter Anhänge vor dem Senden nicht dokumentiert. vgl. \cite{jetbrains-ai-assistant-docs}.
+Drücken des Add-Attachment-Buttons im Prompt-Input; Auswahl aus dem @-Picker; Klick auf den Anhang öffnet seinen Inhalt.
+
+\textbf{Punktzahl.} 7/10.
 
 \paragraph*{Erkundeter Kontext.} Automatisches Attachment der aktiven Datei und Auswahl mit Fortschritts-Indikator im Prompt-Input; Token-/Prozent-Indikator für das verwendete Kontext-Fenster. 
 
 Der Scope des Kontext-Erfassens ist sichtbar, aber eine Liste gelesener Dateien oder ein vollständiges Terminal-Log sind nicht vorhanden. 
 
-Fortschritts-Indikator „42\,\% used“ direkt im Prompt-Input. \textbf{Punktzahl.} 6/10.
+\textbf{Punktzahl.} 6/10.
 
-\paragraph*{Reasoning-Ausgabe.} Reasoning-Level ist wählbar (Auto/Low/High), aber „Show agent thinking“ ist nur ein Feature von JetBrains Air (2026-12-06) – im regulären AI Assistant fehlt es. 
+\paragraph*{Reasoning-Ausgabe.} Reasoning-Level ist wählbar (Auto/Low/High), aber ein Einsehen der Ausgabe ist im regulären AI Assistant vollkommen unvorgesehen. 
 
 Diese fehlende Transparenz ist ein strukturiertes Designelement: der Entwickler sieht nur die Antwort, nicht die Gedanken. 
 
-Reasoning-Auswahl im Agents-Settings; im Chat-Flow fehlt sie. \textbf{Punktzahl.} 5/10. % TODO: Verifiziere bei aktuellen Versionsbildern; das fehlende „Show agent thinking“ könnte in künftigen Versionen geändert worden sein. vgl. \cite{jetbrains-ai-assistant-docs}.
+Reasoning-Auswahl kann in den Agents-Settings getroffen werden; im Chat-Flow fehlt sie. 
 
-\paragraph*{Ausführung von Konsolen-Befehlen.} Standard-Flow: Bestätigung Yes/No/Always allow (Junie) und Allow Once/Session/Prefix/Reject (Codex) – beides lokal abgelegt und standardmäßig aktiviert. 
+\textbf{Punktzahl.} 5/10.
 
-Der Flow ist explizit und sicherheitsorientiert. 
+\paragraph*{Ausführung von Konsolen-Befehlen.} Standard-Flow: Bestätigung Yes/No/Always allow und Allow Once/Session/Prefix/Reject – beides lokal abgelegt und standardmäßig aktiviert. 
 
-Dialog „Allow this command? – Allow once / Allow session / Always allow / Reject“. \textbf{Punktzahl.} 8/10.
+Der Flow ist explizit und sicherheitsorientiert. Der zu bestätigende Befehl ist im Dialogfeld zu aufgeführt.
+
+\textbf{Punktzahl.} 8/10.
 
 \paragraph*{Einsicht und Korrektur von Datei-Änderungen.} Chat: Apply, Accept All/Discard All, Revert pro Änderung. Agents: einzeln prüfbar (Diff), individueller Rollback und „Revert All“. 
 
 Vier Ebenen der Kontrolle (Vorschau, Accept/Reject, individueller Rollback, Gesamt-Revert) – jedoch mit hoher Interaktionstiefe pro Änderung. 
 
-Änderung im Diff-View öffnen, Diff einsehen, individuell rollen. \textbf{Punktzahl.} 8/10.
+Der Arbeitsfluss --- Änderung im Diff-View öffnen, Diff einsehen, individuell akzeptieren oder rückgängig machen --- ist eine wichtige alternative zum einfachen akzeptieren allen Agent-Codes und testen der Funktionalität. 
 
-\paragraph*{Vorinstallierte Tools.} Codebase-Mode, /web-Suche, /docs, /explain, /refactor und MCP-Tools sind vorinstalliert; Debug-Mode mit Debugger-MCP für Ultimate. 
+\textbf{Punktzahl.} 8/10.
+
+\paragraph*{Vorinstallierte Tools.} Codebase-Mode, /docs, /explain, /refactor und MCP-Tools sind vorinstalliert; Debug-Mode mit Debugger-MCP für Ultimate. 
 
 Eine solide Auswahl, aber ohne explizite Websuche und mit nur teilweise ausgebauter MCP-Anbindung. 
 
-\texttt{/docs} öffnet die Websuche über GitHub-Doku. \textbf{Punktzahl.} 8/10.
+Das \texttt{/docs}-tool, welches eine Websuche über GitHub-Doku öffnet, funktioniert allerdings ausgezeichnet. 
+
+\textbf{Punktzahl.} 8/10.
 
 \paragraph*{Abbruch und Unterbrechung.} Ctrl+Enter („Send Now“) unterbricht den laufenden Agenten und sendet sofort. 
 
-Schmerzhaft nur durch die Begrenzung, dass dieses Feature nicht mit einem vollständigen Stopp der Agentenarbeit semantisch identisch ist; ein gezielter Stopp-Button fehlt im AI Assistant. 
+Was allerdings seltsam ist: eine Unterbrechung der Ausgabe mit Ctrl+Enter scheint nicht semantisch identisch zu sein mit einem Stoppen der Ausgabe mit dem Stopp-Button und anschließendem Senden einer neuen Nachricht. Beim verwenden der "Send Now"-Funktion scheint es so, als würde ein wesentlicher Teil der abgebrochenen Nachricht aus dem Kontext-Fenster entfernt werden. 
 
-Während des Generierens: Ctrl+Enter sendet die Nachricht und stoppt die aktuelle Ausgabe. \textbf{Punktzahl.} 6/10.
+\textbf{Punktzahl.} 6/10.
 
 \paragraph*{Fehlertransparenz.} Fehlermeldungen sind generisch („Something went wrong. Try again later.“, „Request timed out“) und beschränkt auf einen Fehlerhinweis ohne Handlungsanweisung. 
 
-Diese Fehlerfunktion vermissen eigentliche Troubleshooting-Informationen. 
+\textbf{Punktzahl.} 4/10.
 
-„Something went wrong. Try again later.“ in der Chat-Bubble. \textbf{Punktzahl.} 4/10.
+\paragraph*{Wiederholung und Editieren von Anfragen.} „Regenerate this response“ ist vorhanden.
 
-\paragraph*{Wiederholung und Editieren von Anfragen.} „Regenerate this response“ ist vorhanden; Editieren einer bereits gesendeten Nachricht ist nicht dokumentiert. 
+Der Regenerate-Flow ist einfach, aber die Bearbeitung gesendeter Nachrichten ist ausgeschlossen. %TODO Probably gelogen
 
-Der Regenerate-Flow ist einfach, aber die Bearbeitung gesendeter Nachrichten ist ausgeschlossen. 
+\textbf{Punktzahl.} 5/10.
 
-Klick auf „Regenerate“ fordert das Modell auf, die Antwort neu zu erstellen. \textbf{Punktzahl.} 5/10.
+\paragraph*{Verlauf und Wiederaufnahme.} Chat-History wird pro Projekt gespeichert. Namenänderungen, Löschung, und Suchen in der Liste ist möglich. Textsuche innerhalb von Chats ist auch implementiert. 
 
-\paragraph*{Verlauf und Wiederaufnahme.} Chat-History pro Projekt gespeichert; Rename/Delete; Strg+F filtert die Liste; Suche innerhalb von Chats; Wiederaufnahme früheren Chats. 
+\textbf{Punktzahl.} 8/10.
 
-Eine vollständige Verlaufshistorie ohne Seitennavigation. 
+\paragraph*{Zusammenfassung und Endnote.} Die Gesamtbewertung von IntelliJ IDEA liegt bei \textbf{6,6/10}. 
 
-Doppelklick auf einen früheren Chat öffnet ihn wieder. \textbf{Punktzahl.} 8/10.
+Die besonderen Stärken des Programms liegen im Bestätigungs-Dialog, der Verlaufshistorie und dem Änderungs-Review-Fluss. 
 
-\paragraph*{Zusammenfassung und Endnote.} Die Gesamtbewertung von IntelliJ IDEA liegt bei \textbf{6,6/10} (gewichtete Summe 4430/670). Stärken: Bestätigungs-Dialog, Verlaufshistorie, Änderungs-Review. Schwächen: Reasoning ist verborgen, Fehlertransparenz fehlt, kein Editieren gesendeter Nachrichten.
+Es hat aber auch einige Schwächen: Reasoning ist verborgen, Fehlertransparenz fehlt, kein Editieren gesendeter Nachrichten. %TODO Probably gelogen
 
+% TODO Ab hier Sprache und Stil überarbeiten!!
 \subsection{OpenCode}\label{app:opencode}
 
 OpenCode ist ein agent-first Coding-Agent und verwendet bewusst keine klassische Editor-Oberfläche: Er zeigt seine Arbeit in einem Terminal-UI (TUI, Bubble Tea), einer Desktop-App oder einer Web-App – je nach Einsatzgebiet. Standardmäßig läuft es im Kern-TUI; die Desktop-App ist ein eigenständiges Oberflächen-Paket mit eigenen Tabs, integriertem Browser und Session-Suche über die Server-Seite. Die Interaktion ist bewusst terminal-zentriert.
