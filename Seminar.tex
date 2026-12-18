@@ -354,39 +354,44 @@ Die besonderen Stärken des Programms liegen im Bestätigungs-Dialog, der Verlau
 
 Es hat aber auch einige Schwächen: Reasoning ist verborgen, Fehlertransparenz fehlt, kein Editieren gesendeter Nachrichten. %TODO Probably gelogen
 
-% TODO Ab hier Sprache und Stil überarbeiten!!
 \subsection{OpenCode}\label{app:opencode}
 
-OpenCode ist ein agent-first Coding-Agent und verwendet bewusst keine klassische Editor-Oberfläche: Er zeigt seine Arbeit in einem Terminal-UI (TUI, Bubble Tea), einer Desktop-App oder einer Web-App – je nach Einsatzgebiet. Standardmäßig läuft es im Kern-TUI; die Desktop-App ist ein eigenständiges Oberflächen-Paket mit eigenen Tabs, integriertem Browser und Session-Suche über die Server-Seite. Die Interaktion ist bewusst terminal-zentriert.
+OpenCode ist ein agent-first Coding-Agent und verwendet bewusst keine klassische Editor-Oberfläche: Er zeigt seine Arbeit in einer Terminal-UI (TUI), einer Desktop-App oder einer Web-App – je nach Einsatzgebiet. Die Desktop-App ist ein eigenständiges Oberflächen-Paket mit eigenen Tabs, integriertem Browser und Session-Suche über die Server-Seite. Die Interaktion ist bewusst terminal-zentriert.
 
-Im TUI sind die UI-Elemente bewusst textorientiert: Die Nachricht wird getippt und als ausgewerteter Output angezeigt, @-Anhänge binden Dateien in den Prompt ein (inkl. Zeilenauswahl), Slash-Commands steuern den Flow, ! launcht den Shell-Modus. Agenten-Sitzungen sind im TUI als Tabs auflistbar und über Ctrl+X L oder /sessions wiederaufrufbar.
+In der TUI sind die UI-Elemente bewusst textorientiert: Die Nachricht wird getippt und als ausgewerteter Output angezeigt, @-Anhänge binden Dateien in den Prompt ein (inkl. Zeilenauswahl), Slash-Commands steuern den Flow. Agenten-Sitzungen sind in der TUI als Tabs auflistbar und über Tastenkürzel oder /sessions wiederaufrufbar.
 
-Die Community-Stimmung ist ambivalent: r/opencode „Goodbye Opencode“ und HN „OpenCode was the first open source agent I used, and my main workhorse“ (\cite{opencode-reddit}) gegenüber „Hangs on startup. The app frequently freezes“ und der Sicherheitskritik um automatische Konfigurationsabfrage vom Web; der Nutzer-Sentiment verteilen sich zwischen starker Nutzerbindung und unterschiedlichen Performance-Einbrüchen.
+Als einziges open-source Programm der getesteten Selektion hat Opencode den sofortigen Vorteil, dass alle Details der KI-Implementierung öffentlich einsehbar sind. Das bedeutet, dass Entwickler, die genaue Informationen brauchen, die System-Prompt und andere Dinge, die den Modell-Output beeinflussen, selbst überprüfen können.
 
-\paragraph*{Prompt-Anhänge.} Anhänge werden über @-Suche und Auswahl im TUI bezogen; Zeilenauswahl und verschiedene Dateitypen sind unterstützt. Dedup für PDF/Audio/Video. 
+\paragraph*{Prompt-Anhänge.} Anhänge werden über @-Suche und Auswahl im TUI bezogen; Zeilenauswahl und verschiedene Dateitypen sind unterstützt. Auch embedding von PDF-/Audio-/Video-Dateien ist möglich. 
 
-Die Anhänge-Sichtbarkeit ist durch die @-Auswahl gut, aber die Entfernung einer Anhangs-Referenz vor dem Senden ist nicht dokumentiert. 
+Die Anhänge-Sichtbarkeit ist durch die @-Auswahl gut; die Entfernung des Anhangs erfolgt durch ein löschen der Referenz aus dem Text.
+Außerdem ist das Einbinden von bestimmten Zeilen einer Datei möglich: \texttt{@auth.ts\#20-45}. 
 
-\texttt{@auth.ts\#20-45} bindet eine Datei mit Zeilenauswahl direkt in den Prompt. \textbf{Punktzahl.} 7/10.
+\textbf{Punktzahl.} 9/10.
 
 \paragraph*{Erkundeter Kontext.} Shell-Output bleibt sichtbar in der Session; laufende Befehle können in einem Shell-Tab eingegeben werden, der stdout/stderr ausgibt; der Agent liest Dateien und meldet dies in der Konversation. 
 
 Die Transparenz über Kontext ist heterogen: Dateien sind sichtbar, aber es fehlt eine vollständige chronologische Liste. 
 
-Shell-Tab zeigt den stdout des laufenden Befehls. \textbf{Punktzahl.} 7/10.
+Shell-Tab zeigt den stdout des laufenden Befehls. 
 
-\paragraph*{Reasoning-Ausgabe.} Das Reasoning wird gestreamt (\texttt{reasoning}/\texttt{reasoning\_content}/\texttt{reasoning\_text}); die Auswahl ist über \texttt{\#variant} Low/High/Max möglich. 
+\textbf{Punktzahl.} 7/10.
 
-Diese Transparenz ist erkennbar, aber die standardmäßige Darstellung ist nicht durch eine Doku gesichert. 
+\paragraph*{Reasoning-Ausgabe.} Das Reasoning wird gestreamt (\texttt{reasoning} / \texttt{reasoning\_content} / \texttt{reasoning\_text}); die Auswahl ist über \texttt{\#variant} Low/High/Max möglich. 
 
-\texttt{\#variant} fragt den Prompt-Typ; Reasoning wird im TUI gestreamt. \textbf{Punktzahl.} 7/10.
+Gedanken sind durch klicken auf den Marker "Thought" im Text aus- und einklappbar.
 
-\paragraph*{Ausführung von Konsolen-Befehlen.} Default-Policy: \texttt{*} allow + \texttt{*.env} ask; Ask-Routinen (einmal / session / reject); deny-Routinen blockieren. 
+\textbf{Punktzahl.} 8/10.
 
-Der Default ist weit offen: nur \texttt{.env} ist ask – alles andere ist allow, was das Sicherheitsrisiko erhöht. 
+\paragraph*{Ausführung von Konsolen-Befehlen.} Da Opencode eine KI-native IDE ist und keine klassische IDE mit KI-Integration ist die Security-Philosophie etwas anders.
 
-Eingabe \texttt{ls -la} läuft ohne Bestätigung; \texttt{.env}-Zugriff führt zu einem Bestätigungsdialog. \textbf{Punktzahl.} 6/10.
+Die Standardeinstellungen sehen vor, dass der Agent lesend und schreibend alle Shell Befehle ausführen darf, außer solche, die auf \texttt{*.env}-Dateien zugreifen. Dann fragt der Agent (einmal / session / reject). 
 
+Das Sicherheitsrisiko dieses Ansatzes ist natürlich wesentlich größer. Nutzer*innen sind dadurch dazu angehalten aktiven Gebrauch von Versionierungs-Werkzeugen zu machen.
+
+\textbf{Punktzahl.} 6/10.
+
+% TODO Ab hier Sprache und Stil überarbeiten!!
 \paragraph*{Einsicht und Korrektur von Datei-Änderungen.} \texttt{/undo} revertiert die letzte User-Nachricht und alle dazugehörigen Arbeitsschritte; der rev. Prompt landet im Composer zum Editieren; \texttt{/redo} und Editor öffnen (Ctrl+X E). 
 
 Vier Ebenen der Kontrolle mit explizitem Flow und hoher Performanz. 
@@ -423,7 +428,7 @@ Mehrere Wege zur Wiederaufnahme und durchsuchbarer Verlauf.
 
 \texttt{/sessions} öffnet die Liste mit allen Sitzungen; Cursor sichtbar in der Desktop-Home-Ansicht. \textbf{Punktzahl.} 8/10.
 
-\paragraph*{Zusammenfassung und Endnote.} Die Gesamtbewertung von OpenCode liegt bei \textbf{7,4/10} (gewichtete Summe 4950/670). Stärken: Undo-und-Rev-Flow, Tool-Auswahl, Session-Management. Schwächen: Reasoning standardmäßig nicht vollständig sichtbar, Default-Permission-Allow, Abbruch-Bugs bekannt.
+\paragraph*{Zusammenfassung und Endnote.} Die Gesamtbewertung von OpenCode liegt bei \textbf{7,4/10} (gewichtete Summe 4953/670). Stärken: Undo-und-Rev-Flow, Tool-Auswahl, Session-Management. Schwächen: Reasoning standardmäßig nicht vollständig sichtbar, Default-Permission-Allow, Abbruch-Bugs bekannt.
 
 \subsection{Claude Code}\label{app:claude-code}
 
@@ -574,10 +579,10 @@ Insgesamt sind drei Gestaltungsentscheidungen zentral für die Score-Differenz: 
 Caveat: Alle Scores sind Dokumentations-abhängige Schätzungen. Eine Hands-on-Prüfung der Einzelkriterien und die Überprüfung der Unsicherheits-Punkte (LaTeX-Kommentare im Abschnitt) werden für eine belastbare Bewertung empfohlen.
 
 % ca. 2 Seiten
-%\section{Vertrauens- und Transparenzentscheidungen}\label{sec:vertrauen}
+\section{Vertrauens- und Transparenzentscheidungen}\label{sec:vertrauen}
 
 % ca. 2 Seiten
-%\section{Feature und Designmuster}\label{sec:muster}
+\section{Feature und Designmuster}\label{sec:muster}
 
 % ca. 1 Seite
 \section{Fazit}\label{sec:fazit}
